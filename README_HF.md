@@ -3,9 +3,7 @@ title: LLM Eval Toolkit
 emoji: 📊
 colorFrom: purple
 colorTo: blue
-sdk: streamlit
-sdk_version: 1.45.1
-app_file: app/streamlit_app.py
+sdk: docker
 pinned: true
 license: mit
 short_description: Evaluate & benchmark LLMs across 6 dimensions
