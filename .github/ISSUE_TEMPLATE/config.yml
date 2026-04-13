@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discussions
+    url: https://github.com/llm-eval-toolkit/llm-eval-toolkit/discussions
+    about: Ask questions, share ideas, and discuss the LLM Eval Toolkit with the community.
+  - name: Documentation
+    url: https://github.com/llm-eval-toolkit/llm-eval-toolkit#readme
+    about: Read the documentation before opening an issue.

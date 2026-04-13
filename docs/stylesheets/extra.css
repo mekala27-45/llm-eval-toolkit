@@ -1,0 +1,62 @@
+/* Hero section styling */
+.md-typeset .hero {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.md-typeset .hero h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.md-typeset .hero .subtitle {
+  font-size: 1.25rem;
+  color: var(--md-default-fg-color--light);
+  margin-bottom: 2rem;
+}
+
+/* Feature grid */
+.md-typeset .grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.md-typeset .grid-cards .card {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.md-typeset .grid-cards .card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.md-typeset .grid-cards .card h3 {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+/* Badge row */
+.md-typeset .badges {
+  text-align: center;
+  margin: 1rem 0 2rem;
+}
+
+.md-typeset .badges img {
+  margin: 0 0.25rem;
+}
+
+/* Dimension table enhancements */
+.md-typeset table th {
+  white-space: nowrap;
+}
+
+/* Code block enhancements */
+.md-typeset pre > code {
+  font-size: 0.82rem;
+}

@@ -1,0 +1,106 @@
+site_name: "LLM Eval Toolkit"
+site_url: https://mekala27-45.github.io/llm-eval-toolkit/
+site_description: "A comprehensive toolkit for evaluating and benchmarking Large Language Models across 6 dimensions"
+site_author: "Mekala Ajay"
+
+repo_name: mekala27-45/llm-eval-toolkit
+repo_url: https://github.com/mekala27-45/llm-eval-toolkit
+
+copyright: Copyright &copy; 2026 Mekala Ajay
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep purple
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep purple
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  font:
+    text: Inter
+    code: JetBrains Mono
+  icon:
+    repo: fontawesome/brands/github
+    logo: material/chart-box-outline
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+
+nav:
+  - Home: index.md
+  - Getting Started: getting-started.md
+  - User Guide:
+    - Evaluation: user-guide/evaluation.md
+    - Providers: user-guide/providers.md
+    - Datasets: user-guide/datasets.md
+    - Metrics: user-guide/metrics.md
+    - Reporters: user-guide/reporters.md
+  - CLI Reference: cli-reference.md
+  - Streamlit Dashboard: streamlit-app.md
+  - API Reference: api-reference.md
+  - Contributing: contributing.md
+  - Changelog: changelog.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+
+plugins:
+  - search
+  - minify:
+      minify_html: true
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/mekala27-45
+    - icon: fontawesome/brands/linkedin
+      link: https://linkedin.com/in/ajaymekala
+  generator: false
+
+extra_css:
+  - stylesheets/extra.css
