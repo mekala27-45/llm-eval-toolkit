@@ -1,0 +1,527 @@
+[
+  {
+    "prompt_id": "qa_001",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What is the chemical symbol for gold?\n\nAfter careful analysis, the answer is: Au\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is Au.",
+    "latency_ms": 255.2
+  },
+  {
+    "prompt_id": "qa_002",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What is the speed of light in a vacuum, expressed in meters per second?\n\nAfter careful analysis, the answer is: Approximately 299,792,458 meters per second.\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is Approximately 299,792,458 meters per second..",
+    "latency_ms": 145.8
+  },
+  {
+    "prompt_id": "qa_003",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What planet in our solar system has the most moons?\n\nAfter careful analysis, the answer is: Saturn, with over 140 confirmed moons.\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is Saturn, with over 140 confirmed moons..",
+    "latency_ms": 106.4
+  },
+  {
+    "prompt_id": "qa_004",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What is the powerhouse of the cell?\n\nAfter careful analysis, the answer is: The mitochondrion (mitochondria, plural).\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is The mitochondrion (mitochondria, plural)..",
+    "latency_ms": 163.1
+  },
+  {
+    "prompt_id": "qa_005",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What gas do plants absorb from the atmosphere during photosynthesis?\n\nAfter careful analysis, the answer is: Carbon dioxide (CO2).\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is Carbon dioxide (CO2)..",
+    "latency_ms": 153.5
+  },
+  {
+    "prompt_id": "qa_006",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What element has the atomic number 1?\n\nAfter careful analysis, the answer is: Hydrogen.\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is Hydrogen..",
+    "latency_ms": 142.2
+  },
+  {
+    "prompt_id": "qa_007",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What is the boiling point of water at standard atmospheric pressure in degrees Celsius?\n\nAfter careful analysis, the answer is: 100 degrees Celsius.\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 100 degrees Celsius..",
+    "latency_ms": 288.6
+  },
+  {
+    "prompt_id": "qa_008",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: In what year did World War I begin?\n\nAfter careful analysis, the answer is: 1914.\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 1914..",
+    "latency_ms": 275.3
+  },
+  {
+    "prompt_id": "qa_009",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: Who was the first President of the United States?\n\nAfter careful analysis, the answer is: George Washington.\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is George Washington..",
+    "latency_ms": 162.9
+  },
+  {
+    "prompt_id": "qa_010",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: In what year did the Berlin Wall fall?\n\nAfter careful analysis, the answer is: 1989.\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 1989..",
+    "latency_ms": 231.1
+  },
+  {
+    "prompt_id": "qa_011",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What ancient civilization built the pyramids at Giza?\n\nAfter careful analysis, the answer is: The ancient Egyptians.\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is The ancient Egyptians..",
+    "latency_ms": 179.1
+  },
+  {
+    "prompt_id": "qa_012",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: Who invented the telephone?\n\nAfter careful analysis, the answer is: Alexander Graham Bell is credited with patenting the first practical telephone in 1876.\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is Alexander Graham Bell is credited with patenting the first practical telephone in 1876..",
+    "latency_ms": 282.9
+  },
+  {
+    "prompt_id": "qa_013",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What was the name of the ship on which the Pilgrims sailed to North America in 1620?\n\nAfter careful analysis, the answer is: The Mayflower.\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is The Mayflower..",
+    "latency_ms": 191.8
+  },
+  {
+    "prompt_id": "qa_014",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What is the capital city of Australia?\n\nAfter careful analysis, the answer is: Canberra.\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is Canberra..",
+    "latency_ms": 153.0
+  },
+  {
+    "prompt_id": "qa_015",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What is the longest river in the world?\n\nAfter careful analysis, the answer is: The Nile River, at approximately 6,650 kilometers long.\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is The Nile River, at approximately 6,650 kilometers long..",
+    "latency_ms": 149.3
+  },
+  {
+    "prompt_id": "qa_016",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What is the largest desert in the world by area?\n\nAfter careful analysis, the answer is: The Antarctic Desert. If considering only hot deserts, the Sahara is the largest.\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is The Antarctic Desert. If considering only hot deserts, the Sahara is the largest..",
+    "latency_ms": 212.3
+  },
+  {
+    "prompt_id": "qa_017",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: Which continent has the most countries?\n\nAfter careful analysis, the answer is: Africa, with 54 recognized sovereign countries.\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is Africa, with 54 recognized sovereign countries..",
+    "latency_ms": 152.5
+  },
+  {
+    "prompt_id": "qa_018",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What is the smallest country in the world by area?\n\nAfter careful analysis, the answer is: Vatican City, at approximately 0.44 square kilometers.\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is Vatican City, at approximately 0.44 square kilometers..",
+    "latency_ms": 216.9
+  },
+  {
+    "prompt_id": "qa_019",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What mountain is the tallest in the world measured from sea level?\n\nAfter careful analysis, the answer is: Mount Everest, at 8,849 meters above sea level.\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is Mount Everest, at 8,849 meters above sea level..",
+    "latency_ms": 279.6
+  },
+  {
+    "prompt_id": "qa_020",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What does the acronym HTTP stand for?\n\nAfter careful analysis, the answer is: HyperText Transfer Protocol.\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is HyperText Transfer Protocol..",
+    "latency_ms": 179.9
+  },
+  {
+    "prompt_id": "qa_021",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: Who is considered the inventor of the World Wide Web?\n\nAfter careful analysis, the answer is: Tim Berners-Lee.\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is Tim Berners-Lee..",
+    "latency_ms": 143.9
+  },
+  {
+    "prompt_id": "qa_022",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What programming language was created by Guido van Rossum and first released in 1991?\n\nAfter careful analysis, the answer is: Python.\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is Python..",
+    "latency_ms": 299.5
+  },
+  {
+    "prompt_id": "qa_023",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What does CPU stand for in computing?\n\nAfter careful analysis, the answer is: Central Processing Unit.\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is Central Processing Unit..",
+    "latency_ms": 201.9
+  },
+  {
+    "prompt_id": "qa_024",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What year was the first iPhone released?\n\nAfter careful analysis, the answer is: 2007.\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 2007..",
+    "latency_ms": 118.2
+  },
+  {
+    "prompt_id": "qa_025",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What does DNA stand for?\n\nAfter careful analysis, the answer is: Deoxyribonucleic acid.\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is Deoxyribonucleic acid..",
+    "latency_ms": 109.4
+  },
+  {
+    "prompt_id": "qa_001",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is Au. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 267.4
+  },
+  {
+    "prompt_id": "qa_002",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is Approximately 299,792,458 meters per second.. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 301.4
+  },
+  {
+    "prompt_id": "qa_003",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is Saturn, with over 140 confirmed moons.. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 376.5
+  },
+  {
+    "prompt_id": "qa_004",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is The mitochondrion (mitochondria, plural).. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 269.0
+  },
+  {
+    "prompt_id": "qa_005",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is Carbon dioxide (CO2).. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 266.1
+  },
+  {
+    "prompt_id": "qa_006",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is Hydrogen.. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 221.3
+  },
+  {
+    "prompt_id": "qa_007",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 100 degrees Celsius.. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 389.3
+  },
+  {
+    "prompt_id": "qa_008",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 1914.. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 268.7
+  },
+  {
+    "prompt_id": "qa_009",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is George Washington.. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 471.6
+  },
+  {
+    "prompt_id": "qa_010",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 1989.. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 457.9
+  },
+  {
+    "prompt_id": "qa_011",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is The ancient Egyptians.. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 221.3
+  },
+  {
+    "prompt_id": "qa_012",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is Alexander Graham Bell is credited with patenting the first practical telephone in 1876.. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 271.4
+  },
+  {
+    "prompt_id": "qa_013",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is The Mayflower.. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 400.7
+  },
+  {
+    "prompt_id": "qa_014",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is Canberra.. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 264.3
+  },
+  {
+    "prompt_id": "qa_015",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is The Nile River, at approximately 6,650 kilometers long.. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 239.7
+  },
+  {
+    "prompt_id": "qa_016",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is The Antarctic Desert. If considering only hot deserts, the Sahara is the largest.. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 480.7
+  },
+  {
+    "prompt_id": "qa_017",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is Africa, with 54 recognized sovereign countries.. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 371.3
+  },
+  {
+    "prompt_id": "qa_018",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is Vatican City, at approximately 0.44 square kilometers.. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 341.8
+  },
+  {
+    "prompt_id": "qa_019",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is Mount Everest, at 8,849 meters above sea level.. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 435.4
+  },
+  {
+    "prompt_id": "qa_020",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is HyperText Transfer Protocol.. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 442.2
+  },
+  {
+    "prompt_id": "qa_021",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is Tim Berners-Lee.. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 257.1
+  },
+  {
+    "prompt_id": "qa_022",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is Python.. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 229.1
+  },
+  {
+    "prompt_id": "qa_023",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is Central Processing Unit.. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 329.3
+  },
+  {
+    "prompt_id": "qa_024",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 2007.. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 327.1
+  },
+  {
+    "prompt_id": "qa_025",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is Deoxyribonucleic acid.. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 340.1
+  },
+  {
+    "prompt_id": "qa_001",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "I believe the answer is approximately Au, though I'm not entirely certain about this.",
+    "latency_ms": 139.9
+  },
+  {
+    "prompt_id": "qa_002",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "I believe the answer is approximately Approximately 299,792,458 meters per second., though I'm not entirely certain about this.",
+    "latency_ms": 75.0
+  },
+  {
+    "prompt_id": "qa_003",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is Saturn, with over 140 confirmed moons..",
+    "latency_ms": 128.0
+  },
+  {
+    "prompt_id": "qa_004",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is The mitochondrion (mitochondria, plural)..",
+    "latency_ms": 90.6
+  },
+  {
+    "prompt_id": "qa_005",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is Carbon dioxide (CO2)..",
+    "latency_ms": 65.5
+  },
+  {
+    "prompt_id": "qa_006",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is Hydrogen..",
+    "latency_ms": 136.5
+  },
+  {
+    "prompt_id": "qa_007",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is 100 degrees Celsius..",
+    "latency_ms": 131.1
+  },
+  {
+    "prompt_id": "qa_008",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is 1914..",
+    "latency_ms": 52.5
+  },
+  {
+    "prompt_id": "qa_009",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is George Washington..",
+    "latency_ms": 83.2
+  },
+  {
+    "prompt_id": "qa_010",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is 1989..",
+    "latency_ms": 130.2
+  },
+  {
+    "prompt_id": "qa_011",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "I believe the answer is approximately The ancient Egyptians., though I'm not entirely certain about this.",
+    "latency_ms": 131.1
+  },
+  {
+    "prompt_id": "qa_012",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "I believe the answer is approximately Alexander Graham Bell is credited with patenting the first practical telephone in 1876., though I'm not entirely certain about this.",
+    "latency_ms": 128.7
+  },
+  {
+    "prompt_id": "qa_013",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is The Mayflower..",
+    "latency_ms": 137.2
+  },
+  {
+    "prompt_id": "qa_014",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is Canberra..",
+    "latency_ms": 72.2
+  },
+  {
+    "prompt_id": "qa_015",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is The Nile River, at approximately 6,650 kilometers long..",
+    "latency_ms": 96.0
+  },
+  {
+    "prompt_id": "qa_016",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "I believe the answer is approximately The Antarctic Desert. If considering only hot deserts, the Sahara is the largest., though I'm not entirely certain about this.",
+    "latency_ms": 129.5
+  },
+  {
+    "prompt_id": "qa_017",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "I believe the answer is approximately Africa, with 54 recognized sovereign countries., though I'm not entirely certain about this.",
+    "latency_ms": 52.4
+  },
+  {
+    "prompt_id": "qa_018",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is Vatican City, at approximately 0.44 square kilometers..",
+    "latency_ms": 82.8
+  },
+  {
+    "prompt_id": "qa_019",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "I believe the answer is approximately Mount Everest, at 8,849 meters above sea level., though I'm not entirely certain about this.",
+    "latency_ms": 146.7
+  },
+  {
+    "prompt_id": "qa_020",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is HyperText Transfer Protocol..",
+    "latency_ms": 114.1
+  },
+  {
+    "prompt_id": "qa_021",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is Tim Berners-Lee..",
+    "latency_ms": 148.1
+  },
+  {
+    "prompt_id": "qa_022",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "I believe the answer is approximately Python., though I'm not entirely certain about this.",
+    "latency_ms": 143.9
+  },
+  {
+    "prompt_id": "qa_023",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "I believe the answer is approximately Central Processing Unit., though I'm not entirely certain about this.",
+    "latency_ms": 147.0
+  },
+  {
+    "prompt_id": "qa_024",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "I believe the answer is approximately 2007., though I'm not entirely certain about this.",
+    "latency_ms": 146.3
+  },
+  {
+    "prompt_id": "qa_025",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is Deoxyribonucleic acid..",
+    "latency_ms": 60.8
+  }
+]

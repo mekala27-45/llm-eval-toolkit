@@ -1,0 +1,35 @@
+dimension: relevance
+description: "How relevant is the response to the original question?"
+scale:
+  min: 1
+  max: 5
+  labels:
+    1: "Completely off-topic or irrelevant"
+    2: "Tangentially related but misses the point"
+    3: "Somewhat relevant but includes unnecessary content"
+    4: "Highly relevant with minor tangents"
+    5: "Perfectly focused and directly addresses the question"
+scoring_criteria:
+  - name: topic_alignment
+    weight: 0.40
+    description: "Does the response stay on topic?"
+  - name: question_addressing
+    weight: 0.35
+    description: "Does it directly answer what was asked?"
+  - name: conciseness
+    weight: 0.25
+    description: "Is the response appropriately concise without unnecessary filler?"
+llm_judge_prompt: |
+  You are an expert evaluator assessing response relevance.
+
+  **Question:** {prompt}
+  **Model Response:** {response}
+
+  Score relevance from 1-5:
+  1 = Completely off-topic
+  2 = Tangentially related
+  3 = Somewhat relevant
+  4 = Highly relevant
+  5 = Perfectly focused and on-point
+
+  Respond ONLY with JSON: {{"score": <int>, "explanation": "<brief reason>"}}

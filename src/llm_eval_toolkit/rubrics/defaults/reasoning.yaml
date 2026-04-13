@@ -1,0 +1,36 @@
+dimension: reasoning
+description: "How well does the response demonstrate logical reasoning and problem-solving?"
+scale:
+  min: 1
+  max: 5
+  labels:
+    1: "No reasoning shown, just an assertion"
+    2: "Minimal reasoning with logical gaps"
+    3: "Adequate reasoning with some unclear steps"
+    4: "Strong reasoning with clear logic chain"
+    5: "Exceptional step-by-step reasoning with justification"
+scoring_criteria:
+  - name: logical_structure
+    weight: 0.35
+    description: "Does the response follow a clear logical structure?"
+  - name: step_by_step
+    weight: 0.35
+    description: "Are intermediate steps shown and explained?"
+  - name: justification
+    weight: 0.30
+    description: "Are conclusions supported by evidence or reasoning?"
+llm_judge_prompt: |
+  You are an expert evaluator assessing reasoning quality.
+
+  **Question:** {prompt}
+  **Reference Answer:** {reference}
+  **Model Response:** {response}
+
+  Score the reasoning quality from 1-5:
+  1 = No reasoning, just assertion
+  2 = Minimal reasoning with gaps
+  3 = Adequate reasoning, some unclear steps
+  4 = Strong reasoning with clear logic
+  5 = Exceptional step-by-step with justification
+
+  Respond ONLY with JSON: {{"score": <int>, "explanation": "<brief reason>"}}

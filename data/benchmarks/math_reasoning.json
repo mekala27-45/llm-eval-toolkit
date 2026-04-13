@@ -1,0 +1,227 @@
+[
+  {
+    "id": "math_001",
+    "prompt": "What is 347 + 289?",
+    "reference_answer": "636",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "easy"
+    }
+  },
+  {
+    "id": "math_002",
+    "prompt": "Calculate 15 x 24.",
+    "reference_answer": "360",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "easy"
+    }
+  },
+  {
+    "id": "math_003",
+    "prompt": "What is 1000 - 387?",
+    "reference_answer": "613",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "easy"
+    }
+  },
+  {
+    "id": "math_004",
+    "prompt": "Divide 756 by 12.",
+    "reference_answer": "63",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "easy"
+    }
+  },
+  {
+    "id": "math_005",
+    "prompt": "What is 2^10?",
+    "reference_answer": "1024",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "easy"
+    }
+  },
+  {
+    "id": "math_006",
+    "prompt": "Find the greatest common divisor (GCD) of 48 and 36.",
+    "reference_answer": "12",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "easy"
+    }
+  },
+  {
+    "id": "math_007",
+    "prompt": "What is 3/8 + 5/8?",
+    "reference_answer": "1",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "easy"
+    }
+  },
+  {
+    "id": "math_008",
+    "prompt": "Convert 0.375 to a fraction in simplest form.",
+    "reference_answer": "3/8",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "easy"
+    }
+  },
+  {
+    "id": "math_009",
+    "prompt": "A store sells notebooks for $3 each. If Maria buys 7 notebooks and pays with a $50 bill, how much change does she receive?",
+    "reference_answer": "29",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "easy"
+    }
+  },
+  {
+    "id": "math_010",
+    "prompt": "What is the least common multiple (LCM) of 6 and 8?",
+    "reference_answer": "24",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "medium"
+    }
+  },
+  {
+    "id": "math_011",
+    "prompt": "Solve for x: 3x + 7 = 28.",
+    "reference_answer": "7",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "medium"
+    }
+  },
+  {
+    "id": "math_012",
+    "prompt": "A rectangle has a length of 15 cm and a width of 8 cm. What is its area in square centimeters?",
+    "reference_answer": "120",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "medium"
+    }
+  },
+  {
+    "id": "math_013",
+    "prompt": "If a car travels at 65 miles per hour for 4 hours, how many miles does it cover?",
+    "reference_answer": "260",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "medium"
+    }
+  },
+  {
+    "id": "math_014",
+    "prompt": "What is the sum of the interior angles of a hexagon in degrees?",
+    "reference_answer": "720",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "medium"
+    }
+  },
+  {
+    "id": "math_015",
+    "prompt": "A train leaves Station A at 9:00 AM traveling at 80 km/h. Another train leaves Station B, which is 400 km away, at 9:00 AM traveling toward Station A at 120 km/h. At what time do the two trains meet?",
+    "reference_answer": "11:00 AM. The combined speed is 200 km/h, so they cover 400 km in 2 hours.",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "medium"
+    }
+  },
+  {
+    "id": "math_016",
+    "prompt": "Compute the value of 5! (5 factorial).",
+    "reference_answer": "120",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "medium"
+    }
+  },
+  {
+    "id": "math_017",
+    "prompt": "What is 15% of 240?",
+    "reference_answer": "36",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "medium"
+    }
+  },
+  {
+    "id": "math_018",
+    "prompt": "A baker uses 2/3 of a cup of sugar per batch of cookies. How many cups of sugar are needed for 9 batches?",
+    "reference_answer": "6",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "medium"
+    }
+  },
+  {
+    "id": "math_019",
+    "prompt": "Solve for x: x^2 - 5x + 6 = 0. Give both solutions.",
+    "reference_answer": "x = 2 and x = 3",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "hard"
+    }
+  },
+  {
+    "id": "math_020",
+    "prompt": "A cylindrical tank has a radius of 3 meters and a height of 7 meters. What is its volume in cubic meters? Express your answer in terms of pi.",
+    "reference_answer": "63*pi (approximately 197.92 cubic meters)",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "hard"
+    }
+  },
+  {
+    "id": "math_021",
+    "prompt": "In how many ways can 5 distinct books be arranged on a shelf?",
+    "reference_answer": "120",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "hard"
+    }
+  },
+  {
+    "id": "math_022",
+    "prompt": "A bag contains 4 red balls, 3 blue balls, and 5 green balls. If one ball is drawn at random, what is the probability that it is blue? Express as a simplified fraction.",
+    "reference_answer": "1/4",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "hard"
+    }
+  },
+  {
+    "id": "math_023",
+    "prompt": "An investment of $2000 earns simple interest at 5% per year. How much total money (principal plus interest) will there be after 3 years?",
+    "reference_answer": "2300",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "hard"
+    }
+  },
+  {
+    "id": "math_024",
+    "prompt": "Find the value of the sum: 1 + 2 + 3 + ... + 50.",
+    "reference_answer": "1275",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "hard"
+    }
+  },
+  {
+    "id": "math_025",
+    "prompt": "A right triangle has legs of length 9 and 12. What is the length of the hypotenuse?",
+    "reference_answer": "15",
+    "category": "math_reasoning",
+    "metadata": {
+      "difficulty": "hard"
+    }
+  }
+]

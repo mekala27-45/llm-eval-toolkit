@@ -1,0 +1,101 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llm-eval-toolkit"
+dynamic = ["version"]
+description = "A comprehensive toolkit for evaluating and benchmarking Large Language Models across multiple dimensions"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "Mekala Ajay", email = "mekalaajayk@gmail.com" },
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Testing",
+]
+keywords = ["llm", "evaluation", "benchmark", "ai", "nlp", "machine-learning"]
+dependencies = [
+    "click>=8.0",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "pyyaml>=6.0",
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "plotly>=5.0",
+    "jinja2>=3.1",
+    "rich>=13.0",
+    "httpx>=0.25",
+    "tenacity>=8.0",
+    "rouge-score>=0.1.2",
+    "nltk>=3.8",
+    "scikit-learn>=1.3",
+]
+
+[project.optional-dependencies]
+streamlit = ["streamlit>=1.30"]
+pdf = ["xhtml2pdf>=0.2.11"]
+huggingface = ["huggingface-hub>=0.20"]
+gemini = ["google-generativeai>=0.4"]
+openai = ["openai>=1.0"]
+anthropic = ["anthropic>=0.20"]
+all = [
+    "llm-eval-toolkit[streamlit,pdf,huggingface,gemini,openai,anthropic]",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.4",
+    "mypy>=1.8",
+    "pre-commit>=3.6",
+]
+docs = [
+    "mkdocs-material>=9.5",
+    "mkdocstrings[python]>=0.24",
+]
+
+[project.scripts]
+llm-eval = "llm_eval_toolkit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/mekala27-45/llm-eval-toolkit"
+Documentation = "https://mekala27-45.github.io/llm-eval-toolkit/"
+Repository = "https://github.com/mekala27-45/llm-eval-toolkit"
+Issues = "https://github.com/mekala27-45/llm-eval-toolkit/issues"
+
+[tool.hatch.version]
+path = "src/llm_eval_toolkit/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_eval_toolkit"]
+
+[tool.ruff]
+line-length = 99
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: marks tests as slow",
+    "integration: marks integration tests",
+]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true

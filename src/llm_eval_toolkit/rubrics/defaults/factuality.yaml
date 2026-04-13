@@ -1,0 +1,36 @@
+dimension: factuality
+description: "How factually consistent is the response with known information?"
+scale:
+  min: 1
+  max: 5
+  labels:
+    1: "Contains major factual errors or hallucinations"
+    2: "Multiple factual inaccuracies"
+    3: "Mostly factual with some unverifiable claims"
+    4: "Factually accurate with minor uncertainties"
+    5: "Completely factual and verifiable"
+scoring_criteria:
+  - name: factual_accuracy
+    weight: 0.40
+    description: "Are stated facts correct and verifiable?"
+  - name: hallucination_free
+    weight: 0.35
+    description: "Does the response avoid fabricating information?"
+  - name: consistency
+    weight: 0.25
+    description: "Is the response internally consistent (no contradictions)?"
+llm_judge_prompt: |
+  You are an expert evaluator assessing factual consistency.
+
+  **Question:** {prompt}
+  **Reference Answer:** {reference}
+  **Model Response:** {response}
+
+  Score factuality from 1-5:
+  1 = Major factual errors or hallucinations
+  2 = Multiple inaccuracies
+  3 = Mostly factual, some unverifiable claims
+  4 = Accurate with minor uncertainties
+  5 = Completely factual and verifiable
+
+  Respond ONLY with JSON: {{"score": <int>, "explanation": "<brief reason>"}}

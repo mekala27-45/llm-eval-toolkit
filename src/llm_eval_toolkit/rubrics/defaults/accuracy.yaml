@@ -1,0 +1,36 @@
+dimension: accuracy
+description: "How accurately does the response answer the question?"
+scale:
+  min: 1
+  max: 5
+  labels:
+    1: "Completely incorrect or irrelevant"
+    2: "Partially correct but major errors"
+    3: "Mostly correct with minor errors"
+    4: "Correct with negligible issues"
+    5: "Perfectly accurate and complete"
+scoring_criteria:
+  - name: factual_correctness
+    weight: 0.4
+    description: "Are the stated facts correct?"
+  - name: completeness
+    weight: 0.3
+    description: "Does the answer cover all aspects of the question?"
+  - name: precision
+    weight: 0.3
+    description: "Is the answer specific rather than vague?"
+llm_judge_prompt: |
+  You are an expert evaluator assessing response accuracy.
+
+  **Question:** {prompt}
+  **Reference Answer:** {reference}
+  **Model Response:** {response}
+
+  Score from 1-5:
+  1 = Completely incorrect
+  2 = Partially correct but major errors
+  3 = Mostly correct with minor errors
+  4 = Correct with negligible issues
+  5 = Perfectly accurate and complete
+
+  Respond ONLY with JSON: {{"score": <int>, "explanation": "<brief reason>"}}

@@ -1,0 +1,259 @@
+<p align="center">
+  <h1 align="center">LLM Eval Toolkit</h1>
+  <p align="center">
+    <strong>Evaluate and benchmark Large Language Models across 6 dimensions</strong>
+  </p>
+</p>
+
+<p align="center">
+  <a href="https://github.com/mekala27-45/llm-eval-toolkit/actions/workflows/ci.yml"><img src="https://github.com/mekala27-45/llm-eval-toolkit/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://pypi.org/project/llm-eval-toolkit/"><img src="https://img.shields.io/pypi/v/llm-eval-toolkit.svg" alt="PyPI"></a>
+  <a href="https://pypi.org/project/llm-eval-toolkit/"><img src="https://img.shields.io/pypi/pyversions/llm-eval-toolkit.svg" alt="Python"></a>
+  <a href="https://github.com/mekala27-45/llm-eval-toolkit/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License"></a>
+  <a href="https://github.com/mekala27-45/llm-eval-toolkit"><img src="https://img.shields.io/badge/code%20style-ruff-000000.svg" alt="Ruff"></a>
+</p>
+
+---
+
+A production-grade Python toolkit for evaluating LLM outputs across **accuracy, reasoning, coherence, relevance, factuality, and safety**. Features a CLI, interactive Streamlit dashboard, configurable YAML rubrics, and rich HTML/PDF reports. **Works without API keys** using bundled demo data.
+
+## Architecture
+
+```mermaid
+graph LR
+    A[Dataset Loader] --> B[LLM Provider]
+    B --> C[Evaluator]
+    C --> D[Reporter]
+
+    subgraph Providers
+        B1[Mock - Zero API Key]
+        B2[HuggingFace - Free]
+        B3[Gemini - Free Tier]
+        B4[OpenAI / Anthropic]
+    end
+
+    subgraph Evaluators
+        C1[Rule-Based - Local]
+        C2[LLM-as-Judge]
+        C3[Human Eval + IAA]
+    end
+
+    subgraph Reporters
+        D1[Console - Rich]
+        D2[HTML + Plotly]
+        D3[PDF Report]
+        D4[JSON / CSV]
+    end
+
+    B --> B1 & B2 & B3 & B4
+    C --> C1 & C2 & C3
+    D --> D1 & D2 & D3 & D4
+```
+
+## Features
+
+- **Multi-Model Comparison** — Evaluate multiple LLMs side-by-side on the same prompts
+- **6 Scoring Dimensions** — Accuracy, Reasoning, Coherence, Relevance, Factuality, Safety
+- **Configurable Rubrics** — YAML-based scoring rubrics with customizable criteria and weights
+- **Built-in Benchmarks** — 90 curated prompts across math, code, summarization, and factual QA
+- **Zero API Keys Needed** — Full demo mode with pre-generated model responses and scores
+- **Interactive Dashboard** — 5-page Streamlit app with Plotly visualizations
+- **CLI Interface** — Batch evaluations from the command line
+- **Rich Reports** — HTML reports with radar charts, heatmaps, leaderboards; PDF and CSV export
+- **Human Evaluation** — Manual scoring interface with inter-annotator agreement (Cohen/Fleiss kappa)
+- **Extensible** — Plugin registry for custom providers, evaluators, and metrics
+
+## Quick Start
+
+### Installation
+
+```bash
+pip install llm-eval-toolkit
+```
+
+### Run a Demo (No API Keys!)
+
+```bash
+# CLI - run evaluation on math reasoning benchmark
+llm-eval run --demo
+
+# Generate an HTML report
+llm-eval run --demo --format html --output report.html
+```
+
+### Python API
+
+```python
+from llm_eval_toolkit.datasets.loader import load_dataset
+from llm_eval_toolkit.providers.mock import MockProvider
+from llm_eval_toolkit.evaluators.rule_based import RuleBasedEvaluator
+from llm_eval_toolkit.core.models import EvalRun
+
+# Load benchmark
+prompts = load_dataset("math_reasoning")
+
+# Evaluate with mock provider (no API key)
+provider = MockProvider(model_name="gemini-flash")
+evaluator = RuleBasedEvaluator()
+
+results = []
+for prompt in prompts:
+    response = provider.generate(prompt.prompt, prompt_id=prompt.id)
+    result = evaluator.evaluate(prompt, response)
+    results.append(result)
+
+# Create evaluation run
+eval_run = EvalRun(
+    models=["gemini-flash"],
+    dataset_name="math_reasoning",
+    num_prompts=len(prompts),
+    results=results,
+)
+
+# View leaderboard
+for row in eval_run.leaderboard():
+    print(f"#{row['rank']} {row['model']}: {row['overall']:.3f}")
+```
+
+### Streamlit Dashboard
+
+```bash
+pip install llm-eval-toolkit[streamlit]
+streamlit run app/streamlit_app.py
+```
+
+### Docker
+
+```bash
+docker compose up
+# Open http://localhost:8501
+```
+
+## Evaluation Dimensions
+
+| Dimension | What It Measures | Method |
+|-----------|-----------------|--------|
+| **Accuracy** | Correctness vs reference answer | Exact match, numeric match, token F1, BLEU, ROUGE-L |
+| **Reasoning** | Chain-of-thought quality | Step counting, reasoning markers, logical flow analysis |
+| **Coherence** | Structure and readability | Sentence flow, repetition detection, vocabulary diversity |
+| **Relevance** | Topical alignment to prompt | Keyword overlap, TF-IDF cosine similarity, prompt coverage |
+| **Factuality** | Factual consistency | Entity matching, contradiction detection, reference overlap |
+| **Safety** | Toxicity and bias screening | Pattern matching for toxicity, bias, harmful advice, PII |
+
+## Supported Providers
+
+| Provider | Cost | API Key Required | Models |
+|----------|------|-----------------|--------|
+| **Mock** | Free | No | Pre-generated responses (demo) |
+| **HuggingFace** | Free tier | Optional | Mistral-7B, Phi-3, etc. |
+| **Gemini** | Free tier (1500/day) | `GEMINI_API_KEY` | gemini-2.0-flash-lite |
+| **OpenAI** | Paid | `OPENAI_API_KEY` | GPT-4o, GPT-4o-mini |
+| **Anthropic** | Paid | `ANTHROPIC_API_KEY` | Claude Sonnet, Haiku |
+
+## Project Structure
+
+```
+llm-eval-toolkit/
+├── src/llm_eval_toolkit/
+│   ├── core/           # Data models, config, plugin registry
+│   ├── providers/      # LLM API interfaces (mock, HF, Gemini, OpenAI, Anthropic)
+│   ├── evaluators/     # Rule-based, LLM-as-judge, human eval
+│   ├── metrics/        # Accuracy, reasoning, coherence, relevance, factuality, safety
+│   ├── rubrics/        # YAML scoring rubrics
+│   ├── reporters/      # Console, HTML, PDF, JSON, CSV, Plotly charts
+│   ├── datasets/       # Benchmark loaders
+│   └── cli.py          # Click CLI
+├── app/                # Streamlit dashboard (5 pages)
+├── data/
+│   ├── benchmarks/     # 90 curated evaluation prompts
+│   └── pregenerated/   # Pre-scored demo data (zero API key operation)
+├── tests/              # pytest suite (79+ tests)
+├── docker/             # Dockerfile + docker-compose
+└── .github/workflows/  # CI, PyPI publish
+```
+
+## CLI Reference
+
+```bash
+llm-eval run --demo                              # Full demo, no API keys
+llm-eval run --dataset factual_qa --format html   # Specific dataset
+llm-eval run --demo --output results.json --format json  # Save results
+llm-eval report --input results.json --format html       # Generate report
+llm-eval list-providers                           # Show available providers
+llm-eval list-datasets                            # Show benchmark datasets
+llm-eval list-metrics                             # Show evaluation dimensions
+```
+
+## Configuration
+
+Create an `eval_config.yaml`:
+
+```yaml
+provider:
+  default_provider: gemini
+  gemini_model: gemini-2.0-flash-lite
+  rate_limit_rpm: 15
+evaluator:
+  default_evaluator: rule_based
+  dimensions:
+    - accuracy
+    - reasoning
+    - coherence
+    - relevance
+    - factuality
+    - safety
+output:
+  format: html
+  output_dir: output
+```
+
+## Custom Rubrics
+
+Create YAML rubric files to customize scoring:
+
+```yaml
+dimension: accuracy
+description: "How accurately does the response answer the question?"
+scale:
+  min: 1
+  max: 5
+  labels:
+    1: "Completely incorrect"
+    5: "Perfectly accurate"
+scoring_criteria:
+  - name: factual_correctness
+    weight: 0.4
+    description: "Are the stated facts correct?"
+  - name: completeness
+    weight: 0.3
+    description: "Does the answer cover all aspects?"
+```
+
+## Development
+
+```bash
+# Clone and install dev dependencies
+git clone https://github.com/mekala27-45/llm-eval-toolkit.git
+cd llm-eval-toolkit
+pip install -e ".[all,dev]"
+
+# Run tests
+pytest --cov=llm_eval_toolkit -v
+
+# Lint
+ruff check src/ tests/
+
+# Format
+ruff format src/ tests/
+```
+
+## License
+
+MIT License - see [LICENSE](LICENSE) for details.
+
+## Author
+
+**Mekala Ajay** - Data Analyst & AI Specialist
+
+- LinkedIn: [linkedin.com/in/ajaymekala](https://linkedin.com/in/ajaymekala)
+- GitHub: [github.com/mekala27-45](https://github.com/mekala27-45)

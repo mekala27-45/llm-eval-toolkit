@@ -1,0 +1,35 @@
+dimension: coherence
+description: "How well-structured and readable is the response?"
+scale:
+  min: 1
+  max: 5
+  labels:
+    1: "Incoherent, fragmented, or unreadable"
+    2: "Poorly structured with significant issues"
+    3: "Readable but with some structural issues"
+    4: "Well-structured with smooth flow"
+    5: "Exceptionally clear, well-organized, and polished"
+scoring_criteria:
+  - name: sentence_flow
+    weight: 0.30
+    description: "Do sentences flow smoothly from one to the next?"
+  - name: organization
+    weight: 0.35
+    description: "Is the response logically organized?"
+  - name: clarity
+    weight: 0.35
+    description: "Is the language clear and easy to understand?"
+llm_judge_prompt: |
+  You are an expert evaluator assessing response coherence.
+
+  **Question:** {prompt}
+  **Model Response:** {response}
+
+  Score coherence from 1-5:
+  1 = Incoherent or unreadable
+  2 = Poorly structured
+  3 = Readable but some issues
+  4 = Well-structured and smooth
+  5 = Exceptionally clear and polished
+
+  Respond ONLY with JSON: {{"score": <int>, "explanation": "<brief reason>"}}

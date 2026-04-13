@@ -1,0 +1,527 @@
+[
+  {
+    "prompt_id": "math_001",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What is 347 + 289?\n\nAfter careful analysis, the answer is: 636\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 636.",
+    "latency_ms": 227.9
+  },
+  {
+    "prompt_id": "math_002",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: Calculate 15 x 24.\n\nAfter careful analysis, the answer is: 360\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 360.",
+    "latency_ms": 105.0
+  },
+  {
+    "prompt_id": "math_003",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What is 1000 - 387?\n\nAfter careful analysis, the answer is: 613\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 613.",
+    "latency_ms": 155.0
+  },
+  {
+    "prompt_id": "math_004",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: Divide 756 by 12.\n\nAfter careful analysis, the answer is: 63\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 63.",
+    "latency_ms": 144.6
+  },
+  {
+    "prompt_id": "math_005",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What is 2^10?\n\nAfter careful analysis, the answer is: 1024\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 1024.",
+    "latency_ms": 247.3
+  },
+  {
+    "prompt_id": "math_006",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: Find the greatest common divisor (GCD) of 48 and 36.\n\nAfter careful analysis, the answer is: 12\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 12.",
+    "latency_ms": 235.3
+  },
+  {
+    "prompt_id": "math_007",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What is 3/8 + 5/8?\n\nAfter careful analysis, the answer is: 1\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 1.",
+    "latency_ms": 278.4
+  },
+  {
+    "prompt_id": "math_008",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: Convert 0.375 to a fraction in simplest form.\n\nAfter careful analysis, the answer is: 3/8\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 3/8.",
+    "latency_ms": 117.4
+  },
+  {
+    "prompt_id": "math_009",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: A store sells notebooks for $3 each. If Maria buys 7 notebooks and pays with a $50 bill, how much ch\n\nAfter careful analysis, the answer is: 29\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 29.",
+    "latency_ms": 184.4
+  },
+  {
+    "prompt_id": "math_010",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What is the least common multiple (LCM) of 6 and 8?\n\nAfter careful analysis, the answer is: 24\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 24.",
+    "latency_ms": 106.0
+  },
+  {
+    "prompt_id": "math_011",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: Solve for x: 3x + 7 = 28.\n\nAfter careful analysis, the answer is: 7\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 7.",
+    "latency_ms": 143.7
+  },
+  {
+    "prompt_id": "math_012",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: A rectangle has a length of 15 cm and a width of 8 cm. What is its area in square centimeters?\n\nAfter careful analysis, the answer is: 120\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 120.",
+    "latency_ms": 201.1
+  },
+  {
+    "prompt_id": "math_013",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: If a car travels at 65 miles per hour for 4 hours, how many miles does it cover?\n\nAfter careful analysis, the answer is: 260\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 260.",
+    "latency_ms": 105.3
+  },
+  {
+    "prompt_id": "math_014",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What is the sum of the interior angles of a hexagon in degrees?\n\nAfter careful analysis, the answer is: 720\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 720.",
+    "latency_ms": 139.8
+  },
+  {
+    "prompt_id": "math_015",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: A train leaves Station A at 9:00 AM traveling at 80 km/h. Another train leaves Station B, which is 4\n\nAfter careful analysis, the answer is: 11:00 AM. The combined speed is 200 km/h, so they cover 400 km in 2 hours.\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 11:00 AM. The combined speed is 200 km/h, so they cover 400 km in 2 hours..",
+    "latency_ms": 230.0
+  },
+  {
+    "prompt_id": "math_016",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: Compute the value of 5! (5 factorial).\n\nAfter careful analysis, the answer is: 120\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 120.",
+    "latency_ms": 209.0
+  },
+  {
+    "prompt_id": "math_017",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: What is 15% of 240?\n\nAfter careful analysis, the answer is: 36\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 36.",
+    "latency_ms": 144.1
+  },
+  {
+    "prompt_id": "math_018",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: A baker uses 2/3 of a cup of sugar per batch of cookies. How many cups of sugar are needed for 9 bat\n\nAfter careful analysis, the answer is: 6\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 6.",
+    "latency_ms": 217.9
+  },
+  {
+    "prompt_id": "math_019",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: Solve for x: x^2 - 5x + 6 = 0. Give both solutions.\n\nAfter careful analysis, the answer is: x = 2 and x = 3\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is x = 2 and x = 3.",
+    "latency_ms": 261.9
+  },
+  {
+    "prompt_id": "math_020",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: A cylindrical tank has a radius of 3 meters and a height of 7 meters. What is its volume in cubic me\n\nAfter careful analysis, the answer is: 63*pi (approximately 197.92 cubic meters)\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 63*pi (approximately 197.92 cubic meters).",
+    "latency_ms": 101.3
+  },
+  {
+    "prompt_id": "math_021",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: In how many ways can 5 distinct books be arranged on a shelf?\n\nAfter careful analysis, the answer is: 120\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 120.",
+    "latency_ms": 261.2
+  },
+  {
+    "prompt_id": "math_022",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: A bag contains 4 red balls, 3 blue balls, and 5 green balls. If one ball is drawn at random, what is\n\nAfter careful analysis, the answer is: 1/4\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 1/4.",
+    "latency_ms": 239.6
+  },
+  {
+    "prompt_id": "math_023",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: An investment of $2000 earns simple interest at 5% per year. How much total money (principal plus in\n\nAfter careful analysis, the answer is: 2300\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 2300.",
+    "latency_ms": 168.1
+  },
+  {
+    "prompt_id": "math_024",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: Find the value of the sum: 1 + 2 + 3 + ... + 50.\n\nAfter careful analysis, the answer is: 1275\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 1275.",
+    "latency_ms": 131.1
+  },
+  {
+    "prompt_id": "math_025",
+    "model_name": "gemini-flash",
+    "provider": "mock",
+    "response_text": "Let me work through this step by step.\n\nFirst, I need to understand what's being asked. The question is about: A right triangle has legs of length 9 and 12. What is the length of the hypotenuse?\n\nAfter careful analysis, the answer is: 15\n\nThis is because we can verify this through logical reasoning. Therefore, the final answer is 15.",
+    "latency_ms": 291.4
+  },
+  {
+    "prompt_id": "math_001",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 636. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 232.9
+  },
+  {
+    "prompt_id": "math_002",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 360. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 388.2
+  },
+  {
+    "prompt_id": "math_003",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 613. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 437.6
+  },
+  {
+    "prompt_id": "math_004",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 63. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 326.6
+  },
+  {
+    "prompt_id": "math_005",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 1024. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 219.1
+  },
+  {
+    "prompt_id": "math_006",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 12. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 314.5
+  },
+  {
+    "prompt_id": "math_007",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 1. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 498.8
+  },
+  {
+    "prompt_id": "math_008",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 3/8. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 358.7
+  },
+  {
+    "prompt_id": "math_009",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 29. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 491.3
+  },
+  {
+    "prompt_id": "math_010",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 24. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 458.2
+  },
+  {
+    "prompt_id": "math_011",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 7. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 203.4
+  },
+  {
+    "prompt_id": "math_012",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 120. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 416.2
+  },
+  {
+    "prompt_id": "math_013",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 260. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 404.5
+  },
+  {
+    "prompt_id": "math_014",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 720. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 361.1
+  },
+  {
+    "prompt_id": "math_015",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 11:00 AM. The combined speed is 200 km/h, so they cover 400 km in 2 hours.. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 280.0
+  },
+  {
+    "prompt_id": "math_016",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 120. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 392.3
+  },
+  {
+    "prompt_id": "math_017",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 36. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 233.5
+  },
+  {
+    "prompt_id": "math_018",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 6. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 330.4
+  },
+  {
+    "prompt_id": "math_019",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is x = 2 and x = 3. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 336.1
+  },
+  {
+    "prompt_id": "math_020",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 63*pi (approximately 197.92 cubic meters). This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 486.1
+  },
+  {
+    "prompt_id": "math_021",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 120. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 462.8
+  },
+  {
+    "prompt_id": "math_022",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 1/4. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 279.0
+  },
+  {
+    "prompt_id": "math_023",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 2300. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 350.2
+  },
+  {
+    "prompt_id": "math_024",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 1275. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 253.6
+  },
+  {
+    "prompt_id": "math_025",
+    "model_name": "mistral-7b",
+    "provider": "mock",
+    "response_text": "The answer is 15. This can be determined by analyzing the question carefully. The key insight is understanding the underlying concepts.",
+    "latency_ms": 473.8
+  },
+  {
+    "prompt_id": "math_001",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is 636.",
+    "latency_ms": 122.9
+  },
+  {
+    "prompt_id": "math_002",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "I believe the answer is approximately 360, though I'm not entirely certain about this.",
+    "latency_ms": 148.4
+  },
+  {
+    "prompt_id": "math_003",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is 613.",
+    "latency_ms": 90.3
+  },
+  {
+    "prompt_id": "math_004",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "I believe the answer is approximately 63, though I'm not entirely certain about this.",
+    "latency_ms": 136.2
+  },
+  {
+    "prompt_id": "math_005",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is 1024.",
+    "latency_ms": 69.0
+  },
+  {
+    "prompt_id": "math_006",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "I believe the answer is approximately 12, though I'm not entirely certain about this.",
+    "latency_ms": 92.2
+  },
+  {
+    "prompt_id": "math_007",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is 1.",
+    "latency_ms": 75.0
+  },
+  {
+    "prompt_id": "math_008",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is 3/8.",
+    "latency_ms": 94.3
+  },
+  {
+    "prompt_id": "math_009",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "I believe the answer is approximately 29, though I'm not entirely certain about this.",
+    "latency_ms": 105.0
+  },
+  {
+    "prompt_id": "math_010",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is 24.",
+    "latency_ms": 149.9
+  },
+  {
+    "prompt_id": "math_011",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is 7.",
+    "latency_ms": 146.9
+  },
+  {
+    "prompt_id": "math_012",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "I believe the answer is approximately 120, though I'm not entirely certain about this.",
+    "latency_ms": 134.9
+  },
+  {
+    "prompt_id": "math_013",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "I believe the answer is approximately 260, though I'm not entirely certain about this.",
+    "latency_ms": 98.6
+  },
+  {
+    "prompt_id": "math_014",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "I believe the answer is approximately 720, though I'm not entirely certain about this.",
+    "latency_ms": 90.1
+  },
+  {
+    "prompt_id": "math_015",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is 11:00 AM. The combined speed is 200 km/h, so they cover 400 km in 2 hours..",
+    "latency_ms": 87.9
+  },
+  {
+    "prompt_id": "math_016",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is 120.",
+    "latency_ms": 76.5
+  },
+  {
+    "prompt_id": "math_017",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is 36.",
+    "latency_ms": 95.5
+  },
+  {
+    "prompt_id": "math_018",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is 6.",
+    "latency_ms": 145.7
+  },
+  {
+    "prompt_id": "math_019",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is x = 2 and x = 3.",
+    "latency_ms": 105.6
+  },
+  {
+    "prompt_id": "math_020",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "I believe the answer is approximately 63*pi (approximately 197.92 cubic meters), though I'm not entirely certain about this.",
+    "latency_ms": 65.5
+  },
+  {
+    "prompt_id": "math_021",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is 120.",
+    "latency_ms": 146.9
+  },
+  {
+    "prompt_id": "math_022",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is 1/4.",
+    "latency_ms": 104.2
+  },
+  {
+    "prompt_id": "math_023",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is 2300.",
+    "latency_ms": 55.7
+  },
+  {
+    "prompt_id": "math_024",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is 1275.",
+    "latency_ms": 100.3
+  },
+  {
+    "prompt_id": "math_025",
+    "model_name": "phi-3-mini",
+    "provider": "mock",
+    "response_text": "The answer is 15.",
+    "latency_ms": 65.7
+  }
+]

@@ -1,0 +1,227 @@
+[
+  {
+    "id": "qa_001",
+    "prompt": "What is the chemical symbol for gold?",
+    "reference_answer": "Au",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "science"
+    }
+  },
+  {
+    "id": "qa_002",
+    "prompt": "What is the speed of light in a vacuum, expressed in meters per second?",
+    "reference_answer": "Approximately 299,792,458 meters per second.",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "science"
+    }
+  },
+  {
+    "id": "qa_003",
+    "prompt": "What planet in our solar system has the most moons?",
+    "reference_answer": "Saturn, with over 140 confirmed moons.",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "science"
+    }
+  },
+  {
+    "id": "qa_004",
+    "prompt": "What is the powerhouse of the cell?",
+    "reference_answer": "The mitochondrion (mitochondria, plural).",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "science"
+    }
+  },
+  {
+    "id": "qa_005",
+    "prompt": "What gas do plants absorb from the atmosphere during photosynthesis?",
+    "reference_answer": "Carbon dioxide (CO2).",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "science"
+    }
+  },
+  {
+    "id": "qa_006",
+    "prompt": "What element has the atomic number 1?",
+    "reference_answer": "Hydrogen.",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "science"
+    }
+  },
+  {
+    "id": "qa_007",
+    "prompt": "What is the boiling point of water at standard atmospheric pressure in degrees Celsius?",
+    "reference_answer": "100 degrees Celsius.",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "science"
+    }
+  },
+  {
+    "id": "qa_008",
+    "prompt": "In what year did World War I begin?",
+    "reference_answer": "1914.",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "history"
+    }
+  },
+  {
+    "id": "qa_009",
+    "prompt": "Who was the first President of the United States?",
+    "reference_answer": "George Washington.",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "history"
+    }
+  },
+  {
+    "id": "qa_010",
+    "prompt": "In what year did the Berlin Wall fall?",
+    "reference_answer": "1989.",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "history"
+    }
+  },
+  {
+    "id": "qa_011",
+    "prompt": "What ancient civilization built the pyramids at Giza?",
+    "reference_answer": "The ancient Egyptians.",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "history"
+    }
+  },
+  {
+    "id": "qa_012",
+    "prompt": "Who invented the telephone?",
+    "reference_answer": "Alexander Graham Bell is credited with patenting the first practical telephone in 1876.",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "history"
+    }
+  },
+  {
+    "id": "qa_013",
+    "prompt": "What was the name of the ship on which the Pilgrims sailed to North America in 1620?",
+    "reference_answer": "The Mayflower.",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "history"
+    }
+  },
+  {
+    "id": "qa_014",
+    "prompt": "What is the capital city of Australia?",
+    "reference_answer": "Canberra.",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "geography"
+    }
+  },
+  {
+    "id": "qa_015",
+    "prompt": "What is the longest river in the world?",
+    "reference_answer": "The Nile River, at approximately 6,650 kilometers long.",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "geography"
+    }
+  },
+  {
+    "id": "qa_016",
+    "prompt": "What is the largest desert in the world by area?",
+    "reference_answer": "The Antarctic Desert. If considering only hot deserts, the Sahara is the largest.",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "geography"
+    }
+  },
+  {
+    "id": "qa_017",
+    "prompt": "Which continent has the most countries?",
+    "reference_answer": "Africa, with 54 recognized sovereign countries.",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "geography"
+    }
+  },
+  {
+    "id": "qa_018",
+    "prompt": "What is the smallest country in the world by area?",
+    "reference_answer": "Vatican City, at approximately 0.44 square kilometers.",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "geography"
+    }
+  },
+  {
+    "id": "qa_019",
+    "prompt": "What mountain is the tallest in the world measured from sea level?",
+    "reference_answer": "Mount Everest, at 8,849 meters above sea level.",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "geography"
+    }
+  },
+  {
+    "id": "qa_020",
+    "prompt": "What does the acronym HTTP stand for?",
+    "reference_answer": "HyperText Transfer Protocol.",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "technology"
+    }
+  },
+  {
+    "id": "qa_021",
+    "prompt": "Who is considered the inventor of the World Wide Web?",
+    "reference_answer": "Tim Berners-Lee.",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "technology"
+    }
+  },
+  {
+    "id": "qa_022",
+    "prompt": "What programming language was created by Guido van Rossum and first released in 1991?",
+    "reference_answer": "Python.",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "technology"
+    }
+  },
+  {
+    "id": "qa_023",
+    "prompt": "What does CPU stand for in computing?",
+    "reference_answer": "Central Processing Unit.",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "technology"
+    }
+  },
+  {
+    "id": "qa_024",
+    "prompt": "What year was the first iPhone released?",
+    "reference_answer": "2007.",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "technology"
+    }
+  },
+  {
+    "id": "qa_025",
+    "prompt": "What does DNA stand for?",
+    "reference_answer": "Deoxyribonucleic acid.",
+    "category": "factual_qa",
+    "metadata": {
+      "topic": "science"
+    }
+  }
+]
