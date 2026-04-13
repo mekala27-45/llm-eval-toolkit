@@ -15,8 +15,8 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-from llm_eval_toolkit import __version__
-from llm_eval_toolkit.core.config import is_demo_mode, get_available_providers
+from llm_eval_toolkit import __version__  # noqa: E402
+from llm_eval_toolkit.core.config import get_available_providers, is_demo_mode  # noqa: E402
 
 
 def main():
@@ -71,10 +71,10 @@ def main():
 
 def _run_evaluation_tab():
     """Tab 1: Run a new evaluation."""
+    from llm_eval_toolkit.core.models import EvalRun
     from llm_eval_toolkit.datasets.loader import list_datasets, load_dataset
     from llm_eval_toolkit.evaluators.rule_based import RuleBasedEvaluator
     from llm_eval_toolkit.providers.mock import MockProvider
-    from llm_eval_toolkit.core.models import EvalRun
 
     st.header("Run Evaluation")
 
@@ -169,7 +169,6 @@ def _results_explorer_tab():
             score_cols = st.columns(len(result.scores))
             for col, score in zip(score_cols, result.scores):
                 with col:
-                    color = "green" if score.score >= 0.7 else "orange" if score.score >= 0.4 else "red"
                     st.metric(score.dimension.title(), f"{score.score:.3f}")
                     st.caption(score.explanation)
 
@@ -177,8 +176,10 @@ def _results_explorer_tab():
 def _leaderboard_tab():
     """Tab 3: Leaderboard with charts."""
     from llm_eval_toolkit.reporters.plots import (
-        radar_chart, bar_comparison, dimension_heatmap,
-        score_distribution, leaderboard_table,
+        bar_comparison,
+        dimension_heatmap,
+        radar_chart,
+        score_distribution,
     )
 
     st.header("Leaderboard")
@@ -193,17 +194,17 @@ def _leaderboard_tab():
     if lb:
         import pandas as pd
         df = pd.DataFrame(lb)
-        st.dataframe(df, use_container_width=True, hide_index=True)
+        st.dataframe(df, use_container_width=True, hide_index=True, key="lb_dataframe")
 
     # Charts
     col1, col2 = st.columns(2)
     with col1:
-        st.plotly_chart(radar_chart(eval_run), use_container_width=True)
+        st.plotly_chart(radar_chart(eval_run), use_container_width=True, key="lb_radar")
     with col2:
-        st.plotly_chart(score_distribution(eval_run), use_container_width=True)
+        st.plotly_chart(score_distribution(eval_run), use_container_width=True, key="lb_dist")
 
-    st.plotly_chart(bar_comparison(eval_run), use_container_width=True)
-    st.plotly_chart(dimension_heatmap(eval_run), use_container_width=True)
+    st.plotly_chart(bar_comparison(eval_run), use_container_width=True, key="lb_bar")
+    st.plotly_chart(dimension_heatmap(eval_run), use_container_width=True, key="lb_heatmap")
 
 
 def _human_eval_tab():
@@ -266,38 +267,35 @@ def _report_builder_tab():
     col1, col2, col3 = st.columns(3)
 
     with col1:
-        if st.button("📊 Download JSON", use_container_width=True):
-            from llm_eval_toolkit.reporters.json_reporter import generate_json_report
-            json_data = generate_json_report(eval_run)
-            st.download_button(
-                "💾 Save JSON", json_data, "eval_results.json",
-                mime="application/json",
-            )
+        from llm_eval_toolkit.reporters.json_reporter import generate_json_report
+        json_data = generate_json_report(eval_run)
+        st.download_button(
+            "📊 Download JSON", json_data, "eval_results.json",
+            mime="application/json", use_container_width=True, key="dl_json",
+        )
 
     with col2:
-        if st.button("📋 Download CSV", use_container_width=True):
-            from llm_eval_toolkit.reporters.csv_reporter import generate_csv_report
-            csv_data = generate_csv_report(eval_run)
-            st.download_button(
-                "💾 Save CSV", csv_data, "eval_results.csv",
-                mime="text/csv",
-            )
+        from llm_eval_toolkit.reporters.csv_reporter import generate_csv_report
+        csv_data = generate_csv_report(eval_run)
+        st.download_button(
+            "📋 Download CSV", csv_data, "eval_results.csv",
+            mime="text/csv", use_container_width=True, key="dl_csv",
+        )
 
     with col3:
-        if st.button("🌐 Download HTML Report", use_container_width=True):
-            from llm_eval_toolkit.reporters.html import generate_html_report
-            html_data = generate_html_report(eval_run)
-            st.download_button(
-                "💾 Save HTML", html_data, "eval_report.html",
-                mime="text/html",
-            )
+        from llm_eval_toolkit.reporters.html import generate_html_report
+        html_data = generate_html_report(eval_run)
+        st.download_button(
+            "🌐 Download HTML Report", html_data, "eval_report.html",
+            mime="text/html", use_container_width=True, key="dl_html",
+        )
 
     # Preview
     st.divider()
     st.subheader("Report Preview")
-    from llm_eval_toolkit.reporters.plots import radar_chart, leaderboard_table
-    st.plotly_chart(leaderboard_table(eval_run), use_container_width=True)
-    st.plotly_chart(radar_chart(eval_run), use_container_width=True)
+    from llm_eval_toolkit.reporters.plots import leaderboard_table, radar_chart
+    st.plotly_chart(leaderboard_table(eval_run), use_container_width=True, key="rb_leaderboard")
+    st.plotly_chart(radar_chart(eval_run), use_container_width=True, key="rb_radar")
 
 
 if __name__ == "__main__":
