@@ -32,7 +32,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install package
-        run: pip install -e ".[dev]"
+        run: pip install -e ".[dev,streamlit]"
       - name: Run tests
         run: pytest --cov=llm_eval_toolkit --cov-report=xml -v
       - name: Upload coverage
