@@ -167,11 +167,13 @@ def _build(pairs: list[tuple[float, bool]], edges: list[float]) -> CalibrationRe
     gaps = [abs(bin_.gap) for bin_ in bins if bin_.gap is not None]
     return CalibrationReport(
         count=total,
-        mean_score=sum(score for score, _ in pairs) / total,
+        mean_score=math.fsum(score for score, _ in pairs) / total,
         pass_rate=sum(int(passed) for _, passed in pairs) / total,
-        expected_calibration_error=sum(bin_.count / total * abs(bin_.gap or 0.0) for bin_ in bins),
+        expected_calibration_error=math.fsum(
+            bin_.count / total * abs(bin_.gap or 0.0) for bin_ in bins
+        ),
         maximum_calibration_error=max(gaps) if gaps else 0.0,
-        brier_score=sum((score - int(passed)) ** 2 for score, passed in pairs) / total,
+        brier_score=math.fsum((score - int(passed)) ** 2 for score, passed in pairs) / total,
         bins=bins,
     )
 
