@@ -345,3 +345,15 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 - LinkedIn: [linkedin.com/in/ajaymekala](https://linkedin.com/in/ajaymekala)
 - GitHub: [github.com/mekala27-45](https://github.com/mekala27-45)
+
+## Score distribution drift
+
+A mean score can hold steady while the shape underneath it rots. The
+distribution summary reports percentiles and fixed bucket shares over
+[0, 1], and drift compares two score sets with population stability
+index over those buckets. PSI under 0.1 reads stable, under 0.25
+reads watch, and above that reads shifted. Empty sets report unknown
+instead of a made up zero.
+
+Limits: fixed buckets hide movement inside one bucket. Pair the drift
+band with the percentile table before acting on it.
