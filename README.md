@@ -368,3 +368,14 @@ separate answers. Pair counts ride next to every coefficient.
 
 Limits: correlation over few items is noise with a decimal point. Read
 the pair count before merging or dropping a dimension.
+
+## Item difficulty
+
+An item every model aces and an item every model fails both carry no
+ranking signal. Item difficulty folds per item scores into mean,
+spread, and pass share, and flags saturated, floor, and discriminating
+items. Thin evidence items are named apart instead of flagged on two
+scores.
+
+Limits: difficulty is relative to the models scored. A saturated item
+for frontier models can still separate smaller ones.
