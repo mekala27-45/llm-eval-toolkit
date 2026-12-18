@@ -75,8 +75,7 @@ class CorrelationReport:
         ]
         for pair in self.redundant_pairs:
             lines.append(
-                f"- {pair.left} and {pair.right}: {pair.correlation:.3f} "
-                f"over {pair.pairs} items"
+                f"- {pair.left} and {pair.right}: {pair.correlation:.3f} over {pair.pairs} items"
             )
         return "\n".join(lines) + "\n"
 
