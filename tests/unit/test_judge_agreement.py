@@ -3,7 +3,6 @@
 import json
 
 import pytest
-
 from llm_eval_toolkit.judge_agreement import (
     bootstrap_kappa_interval,
     cohen_kappa,

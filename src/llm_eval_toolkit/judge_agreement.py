@@ -130,9 +130,7 @@ def _validate(
     a = list(labels_a)
     b = list(labels_b)
     if len(a) != len(b):
-        raise ValueError(
-            f"label sequences differ in length: {len(a)} versus {len(b)}"
-        )
+        raise ValueError(f"label sequences differ in length: {len(a)} versus {len(b)}")
     if not a:
         raise ValueError("agreement needs at least one rated item")
     return a, b
@@ -183,9 +181,7 @@ def percent_agreement(
     return 100.0 * observed_agreement(labels_a, labels_b)
 
 
-def cohen_kappa(
-    labels_a: Sequence[Hashable], labels_b: Sequence[Hashable]
-) -> float:
+def cohen_kappa(labels_a: Sequence[Hashable], labels_b: Sequence[Hashable]) -> float:
     """Cohen kappa for two judges: 1 is perfect, 0 is chance level."""
     a, b = _validate(labels_a, labels_b)
     return _kappa_from_pairs(list(zip(a, b)))
