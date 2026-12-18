@@ -54,6 +54,7 @@ graph LR
 
 - **Multi-Model Comparison** — Evaluate multiple LLMs side-by-side on the same prompts
 - **Paired Run Comparison** — Per-prompt deltas between two runs on the same questions, with win/loss/tie counts, an exact sign test, a deterministic interval for the mean delta, and a worst-regressions list
+- **Score Calibration** — Reliability table of score bins versus pass rate, with expected and maximum calibration error and Brier score
 - **6 Scoring Dimensions** — Accuracy, Reasoning, Coherence, Relevance, Factuality, Safety
 - **Configurable Rubrics** — YAML-based scoring rubrics with customizable criteria and weights
 - **Built-in Benchmarks** — 90 curated prompts across math, code, summarization, and factual QA
@@ -149,6 +150,33 @@ and the p-value is an exact two-sided sign test over non-tied prompts.
 `generate_comparison_json_report` exports the full comparison as JSON. When a
 run holds several models, pass `baseline_model` or `candidate_model` to pick
 the one to compare.
+
+### Score Calibration
+
+A judge score only works as a confidence signal when items scored near 0.8
+actually pass about 80 percent of the time. Bin scored items against their
+pass outcomes to check:
+
+```python
+from llm_eval_toolkit.calibration import calibration_report
+from llm_eval_toolkit.reporters.calibration_reporter import (
+    generate_calibration_markdown_report,
+)
+
+report = calibration_report([(0.92, True), (0.87, False), (0.41, False), (0.35, True)])
+print(report.expected_calibration_error)  # count-weighted bin gap
+print(report.maximum_calibration_error)   # worst single bin
+print(report.brier_score)
+print(generate_calibration_markdown_report(report))
+```
+
+Items may be `(score, passed)` pairs, mappings, or objects with `score` and
+`passed` attributes; `calibration_report_from_scores` takes parallel score
+and outcome sequences. Bins are equal width over [0, 1] by default (the last
+bin includes 1.0), or pass explicit `bin_edges`. Empty bins stay in the
+reliability table so gaps in score coverage remain visible. A positive bin
+gap means underconfident, a negative gap means overconfident.
+`generate_calibration_json_report` exports the same report as JSON.
 
 ### Streamlit Dashboard
 
