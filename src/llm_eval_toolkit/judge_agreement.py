@@ -145,9 +145,7 @@ def _labels_in_order(a: list[Hashable], b: list[Hashable]) -> list[Hashable]:
     return list(seen)
 
 
-def _expected_agreement(
-    a: list[Hashable], b: list[Hashable], labels: list[Hashable]
-) -> float:
+def _expected_agreement(a: list[Hashable], b: list[Hashable], labels: list[Hashable]) -> float:
     n = len(a)
     total = 0.0
     for label in labels:
@@ -166,17 +164,13 @@ def _kappa_from_pairs(pairs: list[tuple[Hashable, Hashable]]) -> float:
     return (observed - expected) / (1.0 - expected)
 
 
-def observed_agreement(
-    labels_a: Sequence[Hashable], labels_b: Sequence[Hashable]
-) -> float:
+def observed_agreement(labels_a: Sequence[Hashable], labels_b: Sequence[Hashable]) -> float:
     """Fraction of items where both judges chose the same label, in [0, 1]."""
     a, b = _validate(labels_a, labels_b)
     return sum(1 for x, y in zip(a, b) if x == y) / len(a)
 
 
-def percent_agreement(
-    labels_a: Sequence[Hashable], labels_b: Sequence[Hashable]
-) -> float:
+def percent_agreement(labels_a: Sequence[Hashable], labels_b: Sequence[Hashable]) -> float:
     """Observed agreement as a percentage in [0, 100]."""
     return 100.0 * observed_agreement(labels_a, labels_b)
 
@@ -256,8 +250,7 @@ def bootstrap_kappa_interval(
     rng = random.Random(seed)
     n = len(pairs)
     values = sorted(
-        _kappa_from_pairs([pairs[rng.randrange(n)] for _ in range(n)])
-        for _ in range(resamples)
+        _kappa_from_pairs([pairs[rng.randrange(n)] for _ in range(n)]) for _ in range(resamples)
     )
     tail = (1.0 - confidence) / 2.0
     lower = values[min(resamples - 1, int(tail * resamples))]
