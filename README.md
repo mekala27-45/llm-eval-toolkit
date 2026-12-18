@@ -53,6 +53,7 @@ graph LR
 ## Features
 
 - **Multi-Model Comparison** — Evaluate multiple LLMs side-by-side on the same prompts
+- **Paired Run Comparison** — Per-prompt deltas between two runs on the same questions, with win/loss/tie counts, an exact sign test, a deterministic interval for the mean delta, and a worst-regressions list
 - **6 Scoring Dimensions** — Accuracy, Reasoning, Coherence, Relevance, Factuality, Safety
 - **Configurable Rubrics** — YAML-based scoring rubrics with customizable criteria and weights
 - **Built-in Benchmarks** — 90 curated prompts across math, code, summarization, and factual QA
@@ -114,6 +115,40 @@ eval_run = EvalRun(
 for row in eval_run.leaderboard():
     print(f"#{row['rank']} {row['model']}: {row['overall']:.3f}")
 ```
+
+### Paired Run Comparison
+
+Run averages can hide per-question regressions. When two systems answer the
+same questions and both are scored against the same references (for example
+a grounded system against a schema-only baseline), pair the runs by prompt
+id instead:
+
+```python
+from llm_eval_toolkit.comparison import compare_runs
+from llm_eval_toolkit.reporters.comparison_reporter import (
+    generate_comparison_markdown_report,
+)
+from llm_eval_toolkit.reporters.json_reporter import load_eval_run
+
+baseline = load_eval_run("schema_only.json")
+candidate = load_eval_run("grounded.json")
+
+comparison = compare_runs(baseline, candidate)
+print(comparison.overall)        # mean delta, interval, wins/losses/ties, sign test p
+print(comparison.dimensions)     # the same statistics per scoring dimension
+print(comparison.regressions)    # worst per-prompt drops, worst first
+print(generate_comparison_markdown_report(comparison))
+```
+
+Deltas are candidate minus baseline. Only dimensions scored in both runs for
+a prompt enter that prompt's overall delta. Prompts missing from one run, or
+with no dimension in common, are excluded from the paired statistics and
+reported by id. The interval is a deterministic t interval (no resampling),
+and the p-value is an exact two-sided sign test over non-tied prompts.
+`compare_runs` also accepts plain dictionaries in the JSON report shape, and
+`generate_comparison_json_report` exports the full comparison as JSON. When a
+run holds several models, pass `baseline_model` or `candidate_model` to pick
+the one to compare.
 
 ### Streamlit Dashboard
 
