@@ -178,6 +178,31 @@ reliability table so gaps in score coverage remain visible. A positive bin
 gap means underconfident, a negative gap means overconfident.
 `generate_calibration_json_report` exports the same report as JSON.
 
+### Judge Agreement
+
+When two judges label the same items, percent agreement flatters judges who
+mostly pick one label. `judge_agreement` reports it next to Cohen kappa,
+which corrects for agreement expected from each label distribution alone:
+
+```python
+from llm_eval_toolkit.judge_agreement import judge_agreement_report
+
+report = judge_agreement_report(
+    ["pass", "fail", "pass", "fail"],
+    ["pass", "fail", "fail", "fail"],
+)
+print(report.percent_agreement)
+print(report.cohen_kappa)
+print(report.confusion)    # counts by label pair, zero filled
+print(report.per_label)    # agreement rate per label
+print(report.bootstrap)    # percentile interval, fixed seed by default
+```
+
+Labels may be any hashable values. Empty input and mismatched lengths raise
+`ValueError`. A single shared label gives kappa 1.0. Pass
+`bootstrap_resamples=0` to skip the interval, and `report.to_dict()` for a
+JSON ready export.
+
 ### Streamlit Dashboard
 
 ```bash
