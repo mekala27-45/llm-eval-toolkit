@@ -357,3 +357,14 @@ instead of a made up zero.
 
 Limits: fixed buckets hide movement inside one bucket. Pair the drift
 band with the percentile table before acting on it.
+
+## Rubric dimension correlation
+
+A rubric earns its keep when dimensions measure different things.
+Dimension correlation computes pairwise Pearson correlation across
+scored items, names near duplicate pairs at or above the redundancy
+threshold, and flags flat dimensions with too little variance to
+separate answers. Pair counts ride next to every coefficient.
+
+Limits: correlation over few items is noise with a decimal point. Read
+the pair count before merging or dropping a dimension.
