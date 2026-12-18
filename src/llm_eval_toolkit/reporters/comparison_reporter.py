@@ -76,9 +76,7 @@ def generate_comparison_markdown_report(comparison: PairedComparison) -> str:
             "|---|---|---|---|---|",
         ]
         for item in comparison.regressions:
-            worst_dim, worst_delta = min(
-                item.dimension_deltas.items(), key=lambda pair: pair[1]
-            )
+            worst_dim, worst_delta = min(item.dimension_deltas.items(), key=lambda pair: pair[1])
             lines.append(
                 f"| {_cell(item.prompt_id)} | {item.baseline_overall:.4f} "
                 f"| {item.candidate_overall:.4f} | {_signed(item.overall_delta)} "

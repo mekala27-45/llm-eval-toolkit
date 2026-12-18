@@ -228,7 +228,7 @@ def _scores_by_dimension(result: Any, side: str, prompt_id: str) -> dict[str, fl
                 f"{side} result for prompt {prompt_id!r} scores dimension "
                 f"{dimension!r} more than once"
             )
-        if not isinstance(score, (int, float)) or not math.isfinite(score):
+        if not isinstance(score, int | float) or not math.isfinite(score):
             raise ValueError(
                 f"{side} score for prompt {prompt_id!r} dimension {dimension!r} "
                 f"is not a finite number: {score!r}"
