@@ -30,8 +30,12 @@ A **production-grade Python toolkit** for evaluating LLM outputs across **accura
 
 ## Quick Install
 
+llm-eval-toolkit is not on PyPI. The `llm-eval-toolkit` name there belongs to an unrelated project, so install from source.
+
 ```bash
-pip install llm-eval-toolkit
+git clone https://github.com/mekala27-45/llm-eval-toolkit.git
+cd llm-eval-toolkit
+pip install -e .
 ```
 
 ## Quick Demo
@@ -44,7 +48,7 @@ llm-eval run --demo
 llm-eval run --demo --format html --output report.html
 
 # Launch the interactive Streamlit dashboard
-pip install llm-eval-toolkit[streamlit]
+pip install -e ".[streamlit]"
 streamlit run app/streamlit_app.py
 ```
 

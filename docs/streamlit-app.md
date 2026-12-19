@@ -9,7 +9,7 @@ LLM Eval Toolkit includes an interactive **5-tab Streamlit dashboard** for runni
 ### Install Dependencies
 
 ```bash
-pip install llm-eval-toolkit[streamlit]
+pip install -e ".[streamlit]"
 ```
 
 ### Launch the Dashboard
