@@ -389,3 +389,13 @@ Thin evidence judges are excluded, not flagged on two items.
 
 Limits: offsets need shared items. Judges grading disjoint item sets
 cannot be compared this way.
+
+## Prompt variant delta
+
+A prompt change ships on a mean improvement. Paired delta shows
+whether that mean is broad or carried by a few items while most
+quietly regress: win, loss, and tie counts, mean delta, and worst
+regressions by item. Unpaired items count apart.
+
+Limits: pairing needs stable item identifiers across variants.
+Renamed items read as unpaired.
