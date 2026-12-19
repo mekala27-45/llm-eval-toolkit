@@ -399,3 +399,13 @@ regressions by item. Unpaired items count apart.
 
 Limits: pairing needs stable item identifiers across variants.
 Renamed items read as unpaired.
+
+## Rubric coverage
+
+A rubric dimension nobody scores is decoration. Rubric coverage
+folds dimension scores per item into coverage per dimension, thin
+dimensions, and incomplete items, including expected dimensions
+never scored.
+
+Limits: coverage counts presence, not quality. A repeated constant
+score passes coverage and fails usefulness.
