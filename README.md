@@ -409,3 +409,12 @@ never scored.
 
 Limits: coverage counts presence, not quality. A repeated constant
 score passes coverage and fails usefulness.
+
+## Score band migration
+
+Mean movement hides churn. Band migration pairs item scores across
+runs into a migration matrix with upward and downward movers named,
+so offsetting movement stops reading as stability.
+
+Limits: bands are equal width over the supplied range. Movement
+inside one band is invisible.
