@@ -379,3 +379,13 @@ scores.
 
 Limits: difficulty is relative to the models scored. A saturated item
 for frontier models can still separate smaller ones.
+
+## Judge leniency
+
+Agreement says judges move together. Leniency says where each judge
+sits. Judge offsets center each judge against the cohort mean on
+shared items and flag lenient and harsh judges past a threshold.
+Thin evidence judges are excluded, not flagged on two items.
+
+Limits: offsets need shared items. Judges grading disjoint item sets
+cannot be compared this way.
