@@ -98,9 +98,53 @@ def test_bootstrap_interval_is_deterministic_for_a_seed():
     first = bootstrap_kappa_interval(a, b, resamples=200, seed=7)
     second = bootstrap_kappa_interval(a, b, resamples=200, seed=7)
     assert first == second
+    assert first.undefined_fraction == 0.0
+    assert first.interval_basis == "all_resamples"
     assert first.lower <= first.estimate <= first.upper
     assert first.lower >= -1.0
     assert first.upper <= 1.0
+
+
+def test_bootstrap_excludes_single_label_draws_from_imbalanced_pairs():
+    a = ["A"] * 98 + ["A", "B"]
+    b = ["A"] * 98 + ["B", "A"]
+    report = judge_agreement_report(a, b, bootstrap_resamples=1000, seed=7)
+    assert report.percent_agreement == 98.0
+    assert report.cohen_kappa == pytest.approx(-1 / 99)
+    interval = report.bootstrap
+    assert interval is not None
+    # With no B/B pair, every defined draw has kappa at or below zero.
+    assert interval.upper == 0.0
+    assert interval.lower < interval.estimate
+    assert interval.resamples == 1000
+    assert interval.undefined_resamples == 123
+    assert interval.undefined_fraction == pytest.approx(0.123)
+    assert interval.interval_basis == "conditional_on_defined"
+
+
+def test_bootstrap_shared_label_exports_null_bounds():
+    report = judge_agreement_report(["A"] * 5, ["A"] * 5, bootstrap_resamples=20)
+    data = json.loads(json.dumps(report.to_dict(), allow_nan=False))["bootstrap"]
+    assert data["undefined_resamples"] == 20
+    assert data["undefined_fraction"] == 1.0
+    assert data["interval_basis"] == "unavailable"
+    assert data["lower"] is None
+    assert data["upper"] is None
+
+
+def test_bootstrap_can_miss_all_defined_draws_with_a_defined_estimate():
+    # Seed 3 draws the first pair twice, then the second pair twice.
+    interval = bootstrap_kappa_interval(["A", "B"], ["A", "B"], resamples=2, seed=3)
+    assert interval.estimate == 1.0
+    assert interval.undefined_resamples == 2
+    assert interval.lower is None
+    assert interval.upper is None
+
+
+def test_bootstrap_keeps_different_constant_labels():
+    interval = bootstrap_kappa_interval(["A"] * 5, ["B"] * 5, resamples=20)
+    assert interval.undefined_resamples == 0
+    assert interval.lower == interval.upper == 0.0
 
 
 def test_bootstrap_rejects_bad_parameters():

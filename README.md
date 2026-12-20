@@ -203,9 +203,20 @@ print(report.bootstrap)    # percentile interval, fixed seed by default
 ```
 
 Labels may be any hashable values. Empty input and mismatched lengths raise
-`ValueError`. A single shared label gives kappa 1.0. Pass
-`bootstrap_resamples=0` to skip the interval, and `report.to_dict()` for a
-JSON ready export.
+`ValueError`. Pass `bootstrap_resamples=0` to skip the interval. Use
+`report.to_dict()` for JSON export.
+
+When both judges use just one shared label, expected agreement is 100%
+and kappa is undefined. The point score still returns 1.0 by convention.
+The paired bootstrap counts these draws in `undefined_resamples` and
+`undefined_fraction` and excludes them from the percentile bounds.
+Check `interval_basis` before interpreting the result. If some draws are
+undefined, the interval is conditional on the defined draws. Use it for
+diagnosis only. If none are defined, both bounds are `null` in JSON.
+
+For 98 A/A pairs, one A/B pair and one B/A pair, raw agreement
+is 98% but kappa is about -0.0101. A size-100 paired draw has a
+`0.98 ** 100` (13.26%) chance of containing only A/A pairs.
 
 ### Streamlit Dashboard
 
