@@ -6,11 +6,7 @@ Get up and running with LLM Eval Toolkit in under 5 minutes. No API keys require
 
 ## Installation
 
-=== "pip (recommended)"
-
-    ```bash
-    pip install llm-eval-toolkit
-    ```
+The `llm-eval-toolkit` name on PyPI belongs to an unrelated project, so install from source.
 
 === "From source"
 

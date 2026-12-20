@@ -52,25 +52,29 @@ graph LR
 
 ## Features
 
-- **Multi-Model Comparison** — Evaluate multiple LLMs side-by-side on the same prompts
-- **Paired Run Comparison** — Per-prompt deltas between two runs on the same questions, with win/loss/tie counts, an exact sign test, a deterministic interval for the mean delta, and a worst-regressions list
-- **Score Calibration** — Reliability table of score bins versus pass rate, with expected and maximum calibration error and Brier score
-- **6 Scoring Dimensions** — Accuracy, Reasoning, Coherence, Relevance, Factuality, Safety
-- **Configurable Rubrics** — YAML-based scoring rubrics with customizable criteria and weights
-- **Built-in Benchmarks** — 90 curated prompts across math, code, summarization, and factual QA
-- **Zero API Keys Needed** — Full demo mode with pre-generated model responses and scores
-- **Interactive Dashboard** — 5-page Streamlit app with Plotly visualizations
-- **CLI Interface** — Batch evaluations from the command line
-- **Rich Reports** — HTML reports with radar charts, heatmaps, leaderboards; PDF and CSV export
-- **Human Evaluation** — Manual scoring interface with inter-annotator agreement (Cohen/Fleiss kappa)
-- **Extensible** — Plugin registry for custom providers, evaluators, and metrics
+- **Multi-Model Comparison**: Evaluate multiple LLMs side-by-side on the same prompts
+- **Paired Run Comparison**: Per-prompt deltas between two runs on the same questions, with win/loss/tie counts, an exact sign test, a deterministic interval for the mean delta, and a worst-regressions list
+- **Score Calibration**: Reliability table of score bins versus pass rate, with expected and maximum calibration error and Brier score
+- **6 Scoring Dimensions**: Accuracy, Reasoning, Coherence, Relevance, Factuality, Safety
+- **Configurable Rubrics**: YAML-based scoring rubrics with customizable criteria and weights
+- **Built-in Benchmarks**: 90 curated prompts across math, code, summarization, and factual QA
+- **Zero API Keys Needed**: Full demo mode with pre-generated model responses and scores
+- **Interactive Dashboard**: Five-tab Streamlit app with Plotly visualizations
+- **CLI Interface**: Batch evaluations from the command line
+- **Rich Reports**: HTML reports with radar charts, heatmaps, leaderboards; PDF and CSV export
+- **Human Evaluation**: Manual scoring interface with inter-annotator agreement (Cohen/Fleiss kappa)
+- **Extensible**: Plugin registry for custom providers, evaluators, and metrics
 
 ## Quick Start
 
 ### Installation
 
+llm-eval-toolkit is not on PyPI. The `llm-eval-toolkit` name there belongs to an unrelated project, so install from source.
+
 ```bash
-pip install llm-eval-toolkit
+git clone https://github.com/mekala27-45/llm-eval-toolkit.git
+cd llm-eval-toolkit
+pip install -e .
 ```
 
 ### Run a Demo (No API Keys!)
@@ -206,7 +210,7 @@ JSON ready export.
 ### Streamlit Dashboard
 
 ```bash
-pip install llm-eval-toolkit[streamlit]
+pip install -e ".[streamlit]"
 streamlit run app/streamlit_app.py
 ```
 
