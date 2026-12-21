@@ -263,6 +263,9 @@ def bootstrap_kappa_interval(
     the same interval. Draws with one shared label count toward the
     undefined fraction only. If all draws are undefined, both bounds
     are None. The estimate retains the point score convention.
+
+    If the percentile ranks cross, use the middle draw (or the two
+    middle draws) to keep the interval centered on the sample median.
     """
     a, b = _validate(labels_a, labels_b)
     if resamples < 1:
@@ -284,8 +287,11 @@ def bootstrap_kappa_interval(
     if defined:
         values.sort()
         tail = (1.0 - confidence) / 2.0
-        lower = values[int(tail * defined)]
-        upper = values[max(0, int((1.0 - tail) * defined) - 1)]
+        low = int(tail * defined)
+        high = int((1.0 - tail) * defined) - 1
+        if high < low:
+            low, high = (defined - 1) // 2, defined // 2
+        lower, upper = values[low], values[high]
     return BootstrapInterval(
         estimate=estimate,
         lower=lower,

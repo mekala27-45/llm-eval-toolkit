@@ -122,6 +122,25 @@ def test_bootstrap_excludes_single_label_draws_from_imbalanced_pairs():
     assert interval.interval_basis == "conditional_on_defined"
 
 
+def test_bootstrap_narrow_interval_after_excluding_undefined_draw():
+    # The three defined draws sort to -0.8, -0.5, 0.0.
+    interval = bootstrap_kappa_interval(
+        ["A", "A", "B"], ["A", "B", "A"], resamples=4, seed=2, confidence=0.1
+    )
+    assert interval.undefined_resamples == 1
+    assert interval.lower == interval.upper == pytest.approx(-0.5)
+
+
+def test_bootstrap_retains_both_middle_draws_when_tail_rounds_to_half():
+    # The four draws sort to -0.8, -0.5, 0.0, 0.0.
+    interval = bootstrap_kappa_interval(
+        ["A", "A", "B"], ["A", "B", "A"], resamples=4, seed=3, confidence=1e-20
+    )
+    assert interval.undefined_resamples == 0
+    assert interval.lower == pytest.approx(-0.5)
+    assert interval.upper == 0.0
+
+
 def test_bootstrap_shared_label_exports_null_bounds():
     report = judge_agreement_report(["A"] * 5, ["A"] * 5, bootstrap_resamples=20)
     data = json.loads(json.dumps(report.to_dict(), allow_nan=False))["bootstrap"]
