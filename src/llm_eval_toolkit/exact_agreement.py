@@ -12,9 +12,17 @@ disagreement, because downstream rules see them as different.
 
 from __future__ import annotations
 
+import json
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from typing import Any
+
+
+def _pair_name(pair: tuple[str, str]) -> str:
+    """Keep common pairs readable and quote labels that could collide."""
+    if any('"' in label or " vs " in f" {label} " or not label.isprintable() for label in pair):
+        return " vs ".join(json.dumps(label, ensure_ascii=False) for label in pair)
+    return " vs ".join(pair)
 
 
 @dataclass(frozen=True)
@@ -23,7 +31,11 @@ class ExactAgreementReport:
 
     paired: int
     agreed: int
-    confusion: dict[str, int] = field(default_factory=dict)
+    counts: dict[tuple[str, str], int] = field(default_factory=dict)
+
+    @property
+    def confusion(self) -> dict[str, int]:
+        return {_pair_name(pair): count for pair, count in self.counts.items()}
 
     @property
     def agreement_rate(self) -> float | None:
@@ -33,16 +45,11 @@ class ExactAgreementReport:
 
     @property
     def top_confusion(self) -> str | None:
-        disagreements = {
-            pair: count
-            for pair, count in self.confusion.items()
-            if pair.split(" vs ")[0] != pair.split(" vs ")[-1]
-        }
-        if not disagreements:
-            return None
-        return max(disagreements, key=lambda pair: (disagreements[pair], pair))
+        disagreements = (pair for pair in self.counts if pair[0] != pair[1])
+        top = max(disagreements, key=lambda pair: (self.counts[pair], pair), default=None)
+        return _pair_name(top) if top is not None else None
 
-    def to_dict(self) -> dict:
+    def to_dict(self) -> dict[str, object]:
         return {
             "paired": self.paired,
             "agreed": self.agreed,
@@ -54,10 +61,16 @@ class ExactAgreementReport:
     def to_markdown(self) -> str:
         rate = self.agreement_rate
         rate_text = "n/a" if rate is None else f"{rate:.1%}"
+        top = self.top_confusion
+        top_text = "n/a"
+        if top is not None:
+            top_text = "".join(
+                ch if ch.isalnum() or ch in " .-" else f"&#{ord(ch)};" for ch in top
+            )
         return (
             "## Exact agreement\n\n"
             f"Paired items: {self.paired}. Agreement: {rate_text}. "
-            f"Top confusion: {self.top_confusion}.\n"
+            f"Top confusion: {top_text}.\n"
         )
 
 
@@ -65,7 +78,7 @@ def exact_agreement_report(
     rows: Iterable[Mapping[str, Any]],
 ) -> ExactAgreementReport:
     """Pair judge labels per item into agreement measures."""
-    confusion: dict[str, int] = {}
+    counts: dict[tuple[str, str], int] = {}
     paired = 0
     agreed = 0
     for row in rows:
@@ -78,8 +91,8 @@ def exact_agreement_report(
         if not isinstance(right, str) or not right.strip():
             raise ValueError("rows need judge_b label")
         paired += 1
-        pair = f"{left.strip()} vs {right.strip()}"
-        confusion[pair] = confusion.get(pair, 0) + 1
-        if left.strip() == right.strip():
+        pair = (left.strip(), right.strip())
+        counts[pair] = counts.get(pair, 0) + 1
+        if pair[0] == pair[1]:
             agreed += 1
-    return ExactAgreementReport(paired, agreed, dict(sorted(confusion.items())))
+    return ExactAgreementReport(paired, agreed, dict(sorted(counts.items())))
