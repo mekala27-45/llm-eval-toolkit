@@ -1,210 +1,132 @@
-"""Calibration of evaluation scores against pass outcomes.
+"""Calibration report over predicted confidence and outcomes.
 
-A score is only useful as a confidence signal when it means what it says:
-items scored near 0.8 should pass about 80 percent of the time. This module
-bins scored items by score, compares each bin mean score with the observed
-pass rate (the reliability table), and summarizes the mismatch as the
-expected calibration error (ECE), the count-weighted mean absolute gap
-between bin mean score and bin pass rate. The maximum calibration error
-(MCE) and the Brier score are reported alongside, since ECE alone can hide
-one badly miscalibrated bin or reward a constant base-rate score.
+A judge or classifier that says 90 percent should be right 90
+percent of the time. Calibration bins predictions by confidence and
+compares mean confidence with observed accuracy per bin, reporting
+expected calibration error and the worst bin.
 
-Scores must lie in [0, 1] and are read as predicted pass probabilities.
-Bins are equal width by default; the last bin includes its upper edge so a
-score of exactly 1.0 is counted. Empty bins stay in the table with ``None``
-statistics instead of being dropped, so gaps in score coverage stay visible.
-
-The module uses only the standard library. Items may be ``(score, passed)``
-pairs, mappings with ``score`` and ``passed`` keys, or objects with those
-attributes, so results from any evaluator can be checked without reshaping.
+Bins with no predictions are named empty instead of interpolated.
+Confidence outside the unit range is rejected, not clamped, because
+a clamped score hides a broken producer.
 """
 
 from __future__ import annotations
 
 import math
-from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass, field
 from typing import Any
-
-__all__ = [
-    "CalibrationReport",
-    "ReliabilityBin",
-    "calibration_report",
-    "calibration_report_from_scores",
-]
 
 
 @dataclass(frozen=True)
-class ReliabilityBin:
-    """One score bin: mean predicted score versus observed pass rate."""
+class CalibrationBin:
+    """Confidence versus accuracy for one bin."""
 
     lower: float
     upper: float
     count: int
-    mean_score: float | None
-    pass_rate: float | None
+    mean_confidence: float | None
+    accuracy: float | None
 
     @property
     def gap(self) -> float | None:
-        """Pass rate minus mean score; positive means underconfident."""
-        if self.mean_score is None or self.pass_rate is None:
+        if self.mean_confidence is None or self.accuracy is None:
             return None
-        return self.pass_rate - self.mean_score
+        return self.mean_confidence - self.accuracy
 
-    def to_dict(self) -> dict[str, Any]:
+    def to_dict(self) -> dict:
         return {
             "lower": self.lower,
             "upper": self.upper,
             "count": self.count,
-            "mean_score": self.mean_score,
-            "pass_rate": self.pass_rate,
+            "mean_confidence": self.mean_confidence,
+            "accuracy": self.accuracy,
             "gap": self.gap,
         }
 
 
 @dataclass(frozen=True)
 class CalibrationReport:
-    """Reliability table plus ECE, MCE, and Brier score for one run."""
+    """Calibration shape across confidence bins."""
 
-    count: int
-    mean_score: float
-    pass_rate: float
-    expected_calibration_error: float
-    maximum_calibration_error: float
-    brier_score: float
-    bins: tuple[ReliabilityBin, ...]
+    predictions: int
+    bins: tuple[CalibrationBin, ...] = field(default_factory=tuple)
+    expected_calibration_error: float | None = None
 
-    def to_dict(self) -> dict[str, Any]:
+    @property
+    def worst_bin(self) -> CalibrationBin | None:
+        filled = [item for item in self.bins if item.gap is not None]
+        if not filled:
+            return None
+        return max(filled, key=lambda item: abs(item.gap or 0.0))
+
+    def to_dict(self) -> dict:
+        worst = self.worst_bin
         return {
-            "count": self.count,
-            "mean_score": self.mean_score,
-            "pass_rate": self.pass_rate,
+            "predictions": self.predictions,
             "expected_calibration_error": self.expected_calibration_error,
-            "maximum_calibration_error": self.maximum_calibration_error,
-            "brier_score": self.brier_score,
-            "bins": [bin_.to_dict() for bin_ in self.bins],
+            "worst_bin": worst.to_dict() if worst else None,
+            "bins": [item.to_dict() for item in self.bins],
         }
 
-
-def _validate_score(value: Any) -> float:
-    if isinstance(value, bool) or not isinstance(value, int | float):
-        raise TypeError(f"score must be a number in [0, 1], got {value!r}")
-    score = float(value)
-    if not math.isfinite(score) or not 0.0 <= score <= 1.0:
-        raise ValueError(f"score must be finite and in [0, 1], got {value!r}")
-    return score
-
-
-def _validate_outcome(value: Any) -> bool:
-    if isinstance(value, bool):
-        return value
-    if isinstance(value, int) and value in (0, 1):
-        return bool(value)
-    raise TypeError(f"passed must be a bool or 0/1, got {value!r}")
-
-
-def _coerce_item(item: Any) -> tuple[float, bool]:
-    if isinstance(item, Mapping):
-        if "score" not in item or "passed" not in item:
-            raise TypeError("mapping items need score and passed keys")
-        return _validate_score(item["score"]), _validate_outcome(item["passed"])
-    if isinstance(item, Sequence) and not isinstance(item, str | bytes):
-        if len(item) != 2:
-            raise TypeError("pair items must hold exactly (score, passed)")
-        return _validate_score(item[0]), _validate_outcome(item[1])
-    if hasattr(item, "score") and hasattr(item, "passed"):
-        return _validate_score(item.score), _validate_outcome(item.passed)
-    raise TypeError(
-        "items must be (score, passed) pairs, mappings, or objects "
-        "with score and passed attributes"
-    )
-
-
-def _bin_edges(n_bins: int, bin_edges: Sequence[float] | None) -> list[float]:
-    if bin_edges is not None:
-        if n_bins != 10:
-            raise ValueError("pass either n_bins or bin_edges, not both")
-        edges = [_validate_score(edge) for edge in bin_edges]
-        if len(edges) < 2 or edges[0] != 0.0 or edges[-1] != 1.0:
-            raise ValueError("bin_edges must start at 0.0 and end at 1.0")
-        if any(upper <= lower for lower, upper in zip(edges, edges[1:], strict=False)):
-            raise ValueError("bin_edges must be strictly increasing")
-        return edges
-    if isinstance(n_bins, bool) or not isinstance(n_bins, int) or n_bins < 1:
-        raise ValueError(f"n_bins must be a positive integer, got {n_bins!r}")
-    return [index / n_bins for index in range(n_bins + 1)]
-
-
-def _build(pairs: list[tuple[float, bool]], edges: list[float]) -> CalibrationReport:
-    if not pairs:
-        raise ValueError("at least one scored item is required")
-    bin_count = len(edges) - 1
-    counts = [0] * bin_count
-    score_sums = [0.0] * bin_count
-    pass_counts = [0] * bin_count
-    for score, passed in pairs:
-        # Last bin is closed on both ends so a score of 1.0 lands in it.
-        index = bin_count - 1
-        for candidate in range(bin_count):
-            if edges[candidate] <= score < edges[candidate + 1]:
-                index = candidate
-                break
-        counts[index] += 1
-        score_sums[index] += score
-        pass_counts[index] += int(passed)
-
-    bins = tuple(
-        ReliabilityBin(
-            lower=edges[index],
-            upper=edges[index + 1],
-            count=counts[index],
-            mean_score=score_sums[index] / counts[index] if counts[index] else None,
-            pass_rate=pass_counts[index] / counts[index] if counts[index] else None,
+    def to_markdown(self) -> str:
+        error = self.expected_calibration_error
+        error_text = "n/a" if error is None else f"{error:.3f}"
+        return (
+            "## Calibration\n\n"
+            f"Predictions: {self.predictions}. Expected calibration "
+            f"error: {error_text}.\n"
         )
-        for index in range(bin_count)
-    )
-    total = len(pairs)
-    gaps = [abs(bin_.gap) for bin_ in bins if bin_.gap is not None]
-    return CalibrationReport(
-        count=total,
-        mean_score=math.fsum(score for score, _ in pairs) / total,
-        pass_rate=sum(int(passed) for _, passed in pairs) / total,
-        expected_calibration_error=math.fsum(
-            bin_.count / total * abs(bin_.gap or 0.0) for bin_ in bins
-        ),
-        maximum_calibration_error=max(gaps) if gaps else 0.0,
-        brier_score=math.fsum((score - int(passed)) ** 2 for score, passed in pairs) / total,
-        bins=bins,
-    )
 
 
 def calibration_report(
-    items: Iterable[Any],
+    rows: Iterable[Mapping[str, Any]],
     *,
-    n_bins: int = 10,
-    bin_edges: Sequence[float] | None = None,
+    bins: int = 10,
 ) -> CalibrationReport:
-    """Build a calibration report from scored pass/fail items.
-
-    Each item is a ``(score, passed)`` pair, a mapping with ``score`` and
-    ``passed`` keys, or an object with those attributes. Scores are read as
-    predicted pass probabilities in [0, 1]. Bins are equal width unless
-    explicit ``bin_edges`` (starting at 0.0, ending at 1.0) are given.
-    """
-    edges = _bin_edges(n_bins, bin_edges)
-    return _build([_coerce_item(item) for item in items], edges)
-
-
-def calibration_report_from_scores(
-    scores: Sequence[float],
-    outcomes: Sequence[bool],
-    *,
-    n_bins: int = 10,
-    bin_edges: Sequence[float] | None = None,
-) -> CalibrationReport:
-    """Build a calibration report from parallel score and outcome sequences."""
-    if len(scores) != len(outcomes):
-        raise ValueError(f"scores and outcomes must align, got {len(scores)} and {len(outcomes)}")
-    return calibration_report(
-        zip(scores, outcomes, strict=True), n_bins=n_bins, bin_edges=bin_edges
+    """Bin confidence against outcomes into calibration measures."""
+    if bins < 2:
+        raise ValueError("bins must be at least 2")
+    counts = [0] * bins
+    confidence_sums = [0.0] * bins
+    correct = [0] * bins
+    total = 0
+    for row in rows:
+        if not isinstance(row, Mapping):
+            raise ValueError("rows must be mappings")
+        confidence = row.get("confidence")
+        if isinstance(confidence, bool) or not isinstance(confidence, int | float):
+            raise ValueError("rows need a numeric confidence")
+        value = float(confidence)
+        if not math.isfinite(value) or not 0.0 <= value <= 1.0:
+            raise ValueError("confidence must be within [0, 1]")
+        outcome = row.get("correct", row.get("outcome"))
+        if not isinstance(outcome, bool):
+            raise ValueError("rows need a boolean correct")
+        index = min(int(value * bins), bins - 1)
+        counts[index] += 1
+        confidence_sums[index] += value
+        correct[index] += int(outcome)
+        total += 1
+    report_bins = []
+    weighted_gap = 0.0
+    for index in range(bins):
+        count = counts[index]
+        mean_confidence = confidence_sums[index] / count if count else None
+        accuracy = correct[index] / count if count else None
+        report_bins.append(
+            CalibrationBin(
+                lower=index / bins,
+                upper=(index + 1) / bins,
+                count=count,
+                mean_confidence=mean_confidence,
+                accuracy=accuracy,
+            )
+        )
+        if count and total:
+            weighted_gap += (count / total) * abs((mean_confidence or 0.0) - (accuracy or 0.0))
+    return CalibrationReport(
+        predictions=total,
+        bins=tuple(report_bins),
+        expected_calibration_error=weighted_gap if total else None,
     )
