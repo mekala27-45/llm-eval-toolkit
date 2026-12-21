@@ -438,3 +438,24 @@ so offsetting movement stops reading as stability.
 
 Limits: bands are equal width over the supplied range. Movement
 inside one band is invisible.
+
+## Exact agreement
+
+Use this report when a routing rule depends on matching labels. Each
+row contains the two judges' labels for one item. Surrounding whitespace
+is ignored and matching is case sensitive.
+
+```python
+from llm_eval_toolkit.exact_agreement import exact_agreement_report
+
+report = exact_agreement_report([
+    {"judge_a": "pass", "judge_b": "pass"},
+    {"judge_a": "pass", "judge_b": "review"},
+])
+print(report.agreement_rate)  # 0.5
+print(report.top_confusion)   # pass vs review
+```
+
+The confusion counts preserve judge order. Labels containing the separator
+are quoted so distinct pairs stay separate. With no paired items the rate
+is undefined. This measure reports agreement without correcting for chance.
