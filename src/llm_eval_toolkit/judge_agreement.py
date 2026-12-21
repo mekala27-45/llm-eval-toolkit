@@ -11,7 +11,8 @@ Labels may be any hashable values, such as strings, integers, or booleans.
 Both sequences must cover the same items in the same order. Empty input
 and mismatched lengths raise ``ValueError`` rather than returning a
 misleading zero. When both judges use a single shared label, expected
-agreement is 1 and kappa is defined as 1.0, since agreement is perfect.
+agreement is 1 and kappa is undefined. For compatibility the point score
+uses 1.0 in this case. Bootstrap intervals exclude such draws.
 When each judge uses a single different label, kappa is 0.0.
 
 The module uses only the standard library.
@@ -73,14 +74,27 @@ class LabelAgreement:
 
 @dataclass(frozen=True)
 class BootstrapInterval:
-    """Percentile bootstrap interval for Cohen kappa."""
+    """Kappa point score and percentile bounds over defined paired draws."""
 
     estimate: float
-    lower: float
-    upper: float
+    lower: float | None
+    upper: float | None
     confidence: float
     resamples: int
     seed: int
+    undefined_resamples: int = 0
+
+    @property
+    def undefined_fraction(self) -> float:
+        return self.undefined_resamples / self.resamples
+
+    @property
+    def interval_basis(self) -> str:
+        if self.undefined_resamples == self.resamples:
+            return "unavailable"
+        if self.undefined_resamples:
+            return "conditional_on_defined"
+        return "all_resamples"
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -89,6 +103,9 @@ class BootstrapInterval:
             "upper": self.upper,
             "confidence": self.confidence,
             "resamples": self.resamples,
+            "undefined_resamples": self.undefined_resamples,
+            "undefined_fraction": self.undefined_fraction,
+            "interval_basis": self.interval_basis,
             "seed": self.seed,
         }
 
@@ -153,15 +170,21 @@ def _expected_agreement(a: list[Hashable], b: list[Hashable], labels: list[Hasha
     return total
 
 
-def _kappa_from_pairs(pairs: list[tuple[Hashable, Hashable]]) -> float:
+def _kappa_from_pairs(pairs: list[tuple[Hashable, Hashable]]) -> float | None:
     a = [pair[0] for pair in pairs]
     b = [pair[1] for pair in pairs]
     labels = _labels_in_order(a, b)
     observed = sum(1 for x, y in pairs if x == y) / len(pairs)
     expected = _expected_agreement(a, b, labels)
     if expected >= 1.0:
-        return 1.0
+        return None
     return (observed - expected) / (1.0 - expected)
+
+
+def _point_kappa(pairs: list[tuple[Hashable, Hashable]]) -> float:
+    # Keep the historical single-label convention out of the bootstrap distribution.
+    value = _kappa_from_pairs(pairs)
+    return 1.0 if value is None else value
 
 
 def observed_agreement(labels_a: Sequence[Hashable], labels_b: Sequence[Hashable]) -> float:
@@ -178,7 +201,7 @@ def percent_agreement(labels_a: Sequence[Hashable], labels_b: Sequence[Hashable]
 def cohen_kappa(labels_a: Sequence[Hashable], labels_b: Sequence[Hashable]) -> float:
     """Cohen kappa for two judges: 1 is perfect, 0 is chance level."""
     a, b = _validate(labels_a, labels_b)
-    return _kappa_from_pairs(list(zip(a, b)))
+    return _point_kappa(list(zip(a, b)))
 
 
 def confusion_counts(
@@ -237,8 +260,9 @@ def bootstrap_kappa_interval(
     """Percentile bootstrap interval for kappa, resampling items.
 
     The seed is fixed by default so repeated runs on the same labels give
-    the same interval. Resamples where both judges land on one shared
-    label contribute kappa 1.0, matching the single label convention.
+    the same interval. Draws with one shared label count toward the
+    undefined fraction only. If all draws are undefined, both bounds
+    are None. The estimate retains the point score convention.
     """
     a, b = _validate(labels_a, labels_b)
     if resamples < 1:
@@ -246,21 +270,29 @@ def bootstrap_kappa_interval(
     if not 0.0 < confidence < 1.0:
         raise ValueError("confidence must lie between 0 and 1, exclusive")
     pairs = list(zip(a, b))
-    estimate = _kappa_from_pairs(pairs)
+    estimate = _point_kappa(pairs)
     rng = random.Random(seed)
     n = len(pairs)
-    values = sorted(
-        _kappa_from_pairs([pairs[rng.randrange(n)] for _ in range(n)]) for _ in range(resamples)
-    )
-    tail = (1.0 - confidence) / 2.0
-    lower = values[min(resamples - 1, int(tail * resamples))]
-    upper = values[max(0, int((1.0 - tail) * resamples) - 1)]
+    values = []
+    for _ in range(resamples):
+        value = _kappa_from_pairs([pairs[rng.randrange(n)] for _ in range(n)])
+        if value is not None:
+            values.append(value)
+
+    defined = len(values)
+    lower = upper = None
+    if defined:
+        values.sort()
+        tail = (1.0 - confidence) / 2.0
+        lower = values[int(tail * defined)]
+        upper = values[max(0, int((1.0 - tail) * defined) - 1)]
     return BootstrapInterval(
         estimate=estimate,
         lower=lower,
         upper=upper,
         confidence=confidence,
         resamples=resamples,
+        undefined_resamples=resamples - defined,
         seed=seed,
     )
 
@@ -294,7 +326,7 @@ def judge_agreement_report(
         observed_agreement=observed,
         percent_agreement=100.0 * observed,
         expected_agreement=_expected_agreement(a, b, labels),
-        cohen_kappa=_kappa_from_pairs(list(zip(a, b))),
+        cohen_kappa=_point_kappa(list(zip(a, b))),
         confusion=confusion_counts(a, b),
         per_label=per_label_agreement(a, b),
         bootstrap=bootstrap,
