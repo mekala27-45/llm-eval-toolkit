@@ -7,8 +7,6 @@
 
 <p align="center">
   <a href="https://github.com/mekala27-45/llm-eval-toolkit/actions/workflows/ci.yml"><img src="https://github.com/mekala27-45/llm-eval-toolkit/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://pypi.org/project/llm-eval-toolkit/"><img src="https://img.shields.io/pypi/v/llm-eval-toolkit.svg" alt="PyPI"></a>
-  <a href="https://pypi.org/project/llm-eval-toolkit/"><img src="https://img.shields.io/pypi/pyversions/llm-eval-toolkit.svg" alt="Python"></a>
   <a href="https://github.com/mekala27-45/llm-eval-toolkit/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License"></a>
   <a href="https://github.com/mekala27-45/llm-eval-toolkit"><img src="https://img.shields.io/badge/code%20style-ruff-000000.svg" alt="Ruff"></a>
 </p>
