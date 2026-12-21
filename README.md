@@ -52,25 +52,29 @@ graph LR
 
 ## Features
 
-- **Multi-Model Comparison** — Evaluate multiple LLMs side-by-side on the same prompts
-- **Paired Run Comparison** — Per-prompt deltas between two runs on the same questions, with win/loss/tie counts, an exact sign test, a deterministic interval for the mean delta, and a worst-regressions list
-- **Score Calibration** — Reliability table of score bins versus pass rate, with expected and maximum calibration error and Brier score
-- **6 Scoring Dimensions** — Accuracy, Reasoning, Coherence, Relevance, Factuality, Safety
-- **Configurable Rubrics** — YAML-based scoring rubrics with customizable criteria and weights
-- **Built-in Benchmarks** — 90 curated prompts across math, code, summarization, and factual QA
-- **Zero API Keys Needed** — Full demo mode with pre-generated model responses and scores
-- **Interactive Dashboard** — 5-page Streamlit app with Plotly visualizations
-- **CLI Interface** — Batch evaluations from the command line
-- **Rich Reports** — HTML reports with radar charts, heatmaps, leaderboards; PDF and CSV export
-- **Human Evaluation** — Manual scoring interface with inter-annotator agreement (Cohen/Fleiss kappa)
-- **Extensible** — Plugin registry for custom providers, evaluators, and metrics
+- **Multi-Model Comparison**: Evaluate multiple LLMs side-by-side on the same prompts
+- **Paired Run Comparison**: Per-prompt deltas between two runs on the same questions, with win/loss/tie counts, an exact sign test, a deterministic interval for the mean delta, and a worst-regressions list
+- **Score Calibration**: Reliability table of score bins versus pass rate, with expected and maximum calibration error and Brier score
+- **6 Scoring Dimensions**: Accuracy, Reasoning, Coherence, Relevance, Factuality, Safety
+- **Configurable Rubrics**: YAML-based scoring rubrics with customizable criteria and weights
+- **Built-in Benchmarks**: 90 curated prompts across math, code, summarization, and factual QA
+- **Zero API Keys Needed**: Full demo mode with pre-generated model responses and scores
+- **Interactive Dashboard**: Five-tab Streamlit app with Plotly visualizations
+- **CLI Interface**: Batch evaluations from the command line
+- **Rich Reports**: HTML reports with radar charts, heatmaps, leaderboards; PDF and CSV export
+- **Human Evaluation**: Manual scoring interface with inter-annotator agreement (Cohen/Fleiss kappa)
+- **Extensible**: Plugin registry for custom providers, evaluators, and metrics
 
 ## Quick Start
 
 ### Installation
 
+llm-eval-toolkit is not on PyPI. The `llm-eval-toolkit` name there belongs to an unrelated project, so install from source.
+
 ```bash
-pip install llm-eval-toolkit
+git clone https://github.com/mekala27-45/llm-eval-toolkit.git
+cd llm-eval-toolkit
+pip install -e .
 ```
 
 ### Run a Demo (No API Keys!)
@@ -166,6 +170,7 @@ from llm_eval_toolkit.reporters.calibration_reporter import (
 report = calibration_report([(0.92, True), (0.87, False), (0.41, False), (0.35, True)])
 print(report.expected_calibration_error)  # count-weighted bin gap
 print(report.maximum_calibration_error)   # worst single bin
+print(report.worst_bin)                   # occupied bin with largest absolute gap
 print(report.brier_score)
 print(generate_calibration_markdown_report(report))
 ```
@@ -199,14 +204,25 @@ print(report.bootstrap)    # percentile interval, fixed seed by default
 ```
 
 Labels may be any hashable values. Empty input and mismatched lengths raise
-`ValueError`. A single shared label gives kappa 1.0. Pass
-`bootstrap_resamples=0` to skip the interval, and `report.to_dict()` for a
-JSON ready export.
+`ValueError`. Pass `bootstrap_resamples=0` to skip the interval. Use
+`report.to_dict()` for JSON export.
+
+When both judges use just one shared label, expected agreement is 100%
+and kappa is undefined. The point score still returns 1.0 by convention.
+The paired bootstrap counts these draws in `undefined_resamples` and
+`undefined_fraction` and excludes them from the percentile bounds.
+Check `interval_basis` before interpreting the result. If some draws are
+undefined, the interval is conditional on the defined draws. Use it for
+diagnosis only. If none are defined, both bounds are `null` in JSON.
+
+For 98 A/A pairs, one A/B pair and one B/A pair, raw agreement
+is 98% but kappa is about -0.0101. A size-100 paired draw has a
+`0.98 ** 100` (13.26%) chance of containing only A/A pairs.
 
 ### Streamlit Dashboard
 
 ```bash
-pip install llm-eval-toolkit[streamlit]
+pip install -e ".[streamlit]"
 streamlit run app/streamlit_app.py
 ```
 
@@ -418,12 +434,3 @@ so offsetting movement stops reading as stability.
 
 Limits: bands are equal width over the supplied range. Movement
 inside one band is invisible.
-
-## Calibration
-
-A judge that says 90 percent should be right 90 percent of the
-time. Calibration bins confidence against observed accuracy and
-reports expected calibration error and the worst bin.
-
-Limits: empty bins stay empty instead of interpolated. Confidence
-outside the unit range is rejected, not clamped.
