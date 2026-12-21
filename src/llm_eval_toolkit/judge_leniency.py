@@ -79,7 +79,12 @@ def judge_leniency_report(
     threshold: float = 0.25,
     min_items: int = 3,
 ) -> JudgeLeniencyReport:
-    """Center each judge against the cohort mean on shared items."""
+    """Center each judge against the cohort mean on shared items.
+
+    Each judge/item pair has one score. Identical retries are ignored;
+    conflicting scores raise ValueError. Judges below min_items still
+    contribute to the cohort mean on the items they rated.
+    """
     if threshold <= 0:
         raise ValueError("threshold must be positive")
     if min_items < 1:
@@ -100,14 +105,20 @@ def judge_leniency_report(
         number = float(value)
         if not math.isfinite(number):
             raise ValueError("scores must be finite")
-        by_item.setdefault(item, {})[judge] = number
+        item_scores = by_item.setdefault(item, {})
+        if judge in item_scores:
+            if item_scores[judge] != number:
+                raise ValueError(f"conflicting scores for judge {judge!r} on item {item!r}")
+            continue
+        item_scores[judge] = number
 
     offsets: dict[str, list[float]] = {}
     means: dict[str, list[float]] = {}
-    for item_scores in by_item.values():
+    for item in sorted(by_item):
+        item_scores = by_item[item]
         if len(item_scores) < 2:
             continue
-        cohort = statistics.fmean(item_scores.values())
+        cohort = statistics.fmean(item_scores[judge] for judge in sorted(item_scores))
         for judge, value in item_scores.items():
             offsets.setdefault(judge, []).append(value - cohort)
             means.setdefault(judge, []).append(value)
@@ -124,7 +135,7 @@ def judge_leniency_report(
                 for judge, values in offsets.items()
                 if len(values) >= min_items
             ),
-            key=lambda j: -j.offset,
+            key=lambda j: (-j.offset, j.judge),
         )
     )
     return JudgeLeniencyReport(judges, float(threshold))

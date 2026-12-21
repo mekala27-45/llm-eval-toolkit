@@ -401,7 +401,13 @@ for frontier models can still separate smaller ones.
 Agreement says judges move together. Leniency says where each judge
 sits. Judge offsets center each judge against the cohort mean on
 shared items and flag lenient and harsh judges past a threshold.
-Thin evidence judges are excluded, not flagged on two items.
+Each judge/item pair contributes once. Identical retries are ignored;
+conflicting scores raise `ValueError` so input order cannot silently
+change an offset. Tied offsets are ordered by judge name.
+
+Judges with fewer than `min_items` shared items are omitted from the
+report and flags. Their scores still contribute to each shared item's
+cohort mean.
 
 Limits: offsets need shared items. Judges grading disjoint item sets
 cannot be compared this way.
