@@ -52,9 +52,7 @@ def test_markdown_lists_offsets():
 
 def test_conflicting_retry_rejected_in_either_order():
     rows = [
-        {"judge": judge, "item": f"i{n}", "score": 4.0}
-        for judge in ("A", "B")
-        for n in range(3)
+        {"judge": judge, "item": f"i{n}", "score": 4.0} for judge in ("A", "B") for n in range(3)
     ]
     rows.append({"judge": "A", "item": "i0", "score": 2.0})
     for ordered in (rows, list(reversed(rows))):
@@ -72,9 +70,7 @@ def test_identical_retry_counts_each_item_once():
 
 def test_tied_offsets_have_stable_judge_order():
     rows = [
-        {"judge": judge, "item": f"i{n}", "score": 4.0}
-        for judge in ("B", "A")
-        for n in range(3)
+        {"judge": judge, "item": f"i{n}", "score": 4.0} for judge in ("B", "A") for n in range(3)
     ]
     report = judge_leniency_report(rows)
     assert tuple(j.judge for j in report.judges) == ("A", "B")
