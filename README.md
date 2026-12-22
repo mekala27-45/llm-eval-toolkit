@@ -459,3 +459,12 @@ print(report.top_confusion)   # pass vs review
 The confusion counts preserve judge order. Labels containing the separator
 are quoted so distinct pairs stay separate. With no paired items the rate
 is undefined. This measure reports agreement without correcting for chance.
+
+## Score drift
+
+Band migration tracks items. Drift tracks the distribution: mean
+movement between windows with a standardized shift, so a small move
+on a tight distribution is not read as noise.
+
+Limits: windows need no shared items. Composition change between
+windows reads as drift.
