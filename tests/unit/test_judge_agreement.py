@@ -190,3 +190,21 @@ def test_report_can_skip_bootstrap():
     report = judge_agreement_report(["a", "b"], ["a", "a"], bootstrap_resamples=0)
     assert report.bootstrap is None
     assert report.to_dict()["bootstrap"] is None
+
+
+@pytest.mark.parametrize("labels", [(1, "1"), (True, "True"), ((1, 2), "(1, 2)")])
+def test_report_export_rejects_colliding_label_strings(labels):
+    a, b = labels
+    report = judge_agreement_report([a, b, a], [a, b, b], bootstrap_resamples=0)
+    assert report.confusion == {a: {a: 1, b: 1}, b: {a: 0, b: 1}}
+    assert report.count == 3
+    with pytest.raises(ValueError, match="distinct labels have the same string representation"):
+        report.to_dict()
+
+
+def test_report_export_preserves_mixed_labels_with_distinct_strings():
+    report = judge_agreement_report([1, "pass", 1], [1, "pass", "pass"], bootstrap_resamples=0)
+    payload = json.loads(json.dumps(report.to_dict(), allow_nan=False))
+    assert payload["labels"] == ["1", "pass"]
+    assert payload["confusion"] == {"1": {"1": 1, "pass": 1}, "pass": {"1": 0, "pass": 1}}
+    assert sum(sum(row.values()) for row in payload["confusion"].values()) == payload["count"]

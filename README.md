@@ -203,7 +203,10 @@ print(report.bootstrap)    # percentile interval, fixed seed by default
 
 Labels may be any hashable values. Empty input and mismatched lengths raise
 `ValueError`. Pass `bootstrap_resamples=0` to skip the interval. Use
-`report.to_dict()` for JSON export.
+`report.to_dict()` for JSON export. It raises `ValueError` if distinct native
+labels have the same string representation (for example, integer `1` and
+string `"1"`), because the exported confusion table uses string keys.
+The native report still preserves both labels.
 
 When both judges use just one shared label, expected agreement is 100%
 and kappa is undefined. The point score still returns 1.0 by convention.
