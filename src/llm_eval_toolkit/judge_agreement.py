@@ -125,6 +125,13 @@ class JudgeAgreementReport:
     bootstrap: BootstrapInterval | None
 
     def to_dict(self) -> dict[str, Any]:
+        """Export string labels without silently dropping confusion counts.
+
+        Distinct native labels must have distinct string forms, because
+        JSON object keys are strings.
+        """
+        if len({str(label) for label in self.labels}) != len(self.labels):
+            raise ValueError("distinct labels have the same string representation")
         return {
             "count": self.count,
             "labels": [str(label) for label in self.labels],
