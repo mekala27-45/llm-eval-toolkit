@@ -6,6 +6,7 @@ tests.unit.test_comparison
 """
 
 import json
+import math
 import tempfile
 import unittest
 from pathlib import Path
@@ -97,6 +98,18 @@ class TestPairedComparison(unittest.TestCase):
         self.assertAlmostEqual(factuality.mean_delta, 0.10)
         self.assertEqual((factuality.wins, factuality.losses, factuality.ties), (3, 1, 0))
         self.assertAlmostEqual(factuality.sign_test_p_value, 0.625)
+
+    def test_large_run_excludes_ties_from_overall_and_dimension_sign_tests(self):
+        scores = [0.80] * 640 + [0.60] * 560 + [0.75] * 50
+        baseline = [result(str(i), "base", {"accuracy": 0.75}) for i in range(len(scores))]
+        candidate = [result(str(i), "cand", {"accuracy": s}) for i, s in enumerate(scores)]
+        comparison = compare_runs({"results": baseline}, {"results": candidate})
+
+        for summary in (comparison.overall, comparison.dimensions["accuracy"]):
+            self.assertEqual((summary.wins, summary.losses, summary.ties), (640, 560, 50))
+            # Two-sided binomial test for 640 wins in 1,200 non-tied prompts.
+            self.assertAlmostEqual(summary.sign_test_p_value, 0.02253662756751, places=13)
+            self.assertAlmostEqual(summary.mean_delta, -0.0416)
 
     def test_regressions_worst_first_and_limited(self):
         baseline = {
@@ -240,6 +253,17 @@ class TestSignTest(unittest.TestCase):
         self.assertAlmostEqual(sign_test_p_value(1, 9), 22 / 1024)
         self.assertAlmostEqual(sign_test_p_value(5, 5), 1.0)
         self.assertAlmostEqual(sign_test_p_value(10, 0), 2 / 1024)
+
+    def test_sign_counts_at_float_overflow_boundary(self):
+        self.assertEqual(sign_test_p_value(512, 511), 1.0)
+        self.assertEqual(sign_test_p_value(512, 512), 1.0)
+        # Only the central outcome lies outside these two symmetric tails.
+        expected = 1 - math.comb(2048, 1024) / 2**2048
+        self.assertAlmostEqual(sign_test_p_value(1025, 1023), expected, places=15)
+        self.assertAlmostEqual(sign_test_p_value(1023, 1025), expected, places=15)
+
+    def test_extreme_tail_stays_nonzero_when_representable(self):
+        self.assertEqual(sign_test_p_value(1075, 0), 2.0**-1074)
 
     def test_negative_counts_raise(self):
         with self.assertRaises(ValueError):
