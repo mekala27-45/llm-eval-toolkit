@@ -153,6 +153,32 @@ and the p-value is an exact two-sided sign test over non-tied prompts.
 run holds several models, pass `baseline_model` or `candidate_model` to pick
 the one to compare.
 
+Try a synthetic comparison of 1,250 prompts from the repository root.
+The candidate improves more often than it regresses, but its losses are
+larger. The sign test counts directions and the mean captures magnitude.
+
+```sh
+PYTHONPATH=src python3 - <<'PY'
+from llm_eval_toolkit.comparison import compare_runs
+
+def run(model, scores):
+    return {"results": [
+        {"prompt_id": str(i), "model_name": model,
+         "scores": [{"dimension": "accuracy", "score": score}]}
+        for i, score in enumerate(scores)
+    ]}
+
+baseline = run("baseline", [0.75] * 1250)
+candidate = run("candidate", [0.80] * 640 + [0.60] * 560 + [0.75] * 50)
+summary = compare_runs(baseline, candidate).overall
+print(summary.wins, summary.losses, summary.ties)
+print(f"mean delta {summary.mean_delta:.4f}, sign test p {summary.sign_test_p_value:.4f}")
+PY
+```
+
+The 640 wins and 560 losses give a two-sided p-value of 0.0225. The 50 ties
+count toward the mean delta of -0.0416 and drop out of the sign test.
+
 ### Score Calibration
 
 A judge score only works as a confidence signal when items scored near 0.8

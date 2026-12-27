@@ -156,8 +156,13 @@ def sign_test_p_value(wins: int, losses: int) -> float:
     n = wins + losses
     if n == 0:
         return 1.0
-    tail = sum(math.comb(n, i) for i in range(min(wins, losses) + 1))
-    return min(1.0, 2.0 * tail / 2**n)
+    # Build successive binomial counts in integers. At 1,024 pairs even
+    # the denominator alone overflows a float, although the ratio fits.
+    term = tail = 1
+    for i in range(1, min(wins, losses) + 1):
+        term = term * (n - i + 1) // i
+        tail += term
+    return min(1.0, 2 * tail / 2**n)
 
 
 def _summarize(deltas: list[float], tie_epsilon: float) -> DeltaSummary:
